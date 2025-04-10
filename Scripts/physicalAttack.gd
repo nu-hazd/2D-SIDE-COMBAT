@@ -1,0 +1,47 @@
+class_name PhysicalAttack
+extends Area2D
+
+enum TARGET {
+	ENEMY,
+	PLAYER,
+	BOTH
+}
+@onready var active_duration: Timer = $activeDuration
+@export var baseDamage : float = 10.0
+@export var staminaCost : float = 5.0
+@export_range(0.0,1.0) var poiseDamage : float = 0.1
+@export var activeDurationSeconds : float = 1.0
+@export var userReference : Combatant
+@export var target : TARGET
+var active : bool = false
+var combatantsInsideAttack : Array[Combatant]
+func _ready() -> void:
+	match target:
+		TARGET.ENEMY:
+			set_collision_mask_value(6, true)
+		TARGET.PLAYER:
+			set_collision_mask_value(7, true)
+		TARGET.BOTH:
+			set_collision_mask_value(6, true)
+			set_collision_mask_value(7, true)
+func _process(delta: float) -> void:
+	if active:
+		for combatant in combatantsInsideAttack:
+			var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
+			if !combatant.isInvincible() && !combatant.isBlocking():
+				combatant.damage(damageToDo)
+func attack() -> void:
+	active_duration.wait_time = activeDurationSeconds
+	active_duration.start()
+	active = true
+	
+
+
+func _on_body_entered(combatant: Combatant) -> void:
+	combatantsInsideAttack.push_back(combatant)
+func _on_body_exited(combatant: Combatant) -> void:
+	combatantsInsideAttack.erase(combatant)
+func isActive() -> bool:
+	return active
+func _on_active_duration_timeout() -> void:
+	active = false
