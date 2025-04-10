@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/player.gd" id="1_x3wgy"]
 [ext_resource type="Resource" uid="uid://ngyiat1g7qa0" path="res://Resources/BaseStats/playerBaseStats.tres" id="2_gymyn"]
 [ext_resource type="Texture2D" uid="uid://bwm3gg46ttd87" path="res://Assets/Player/WALK.png" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/StateMachine.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://c73cfvqh6u312" path="res://Assets/Player/JUMP-START.png" id="5_8erm5"]
 [ext_resource type="Script" uid="uid://ntaan3127mym" path="res://Scripts/States/Player/GroundState.gd" id="6_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dp31l8ii423pu" path="res://Assets/Player/JUMP-FALL.png" id="6_f1ek2"]
@@ -383,6 +383,100 @@ tracks/2/keys = {
 "values": [0, 5]
 }
 
+[sub_resource type="Animation" id="Animation_ypfnu"]
+resource_name = "dash"
+length = 0.25
+step = 0.0357
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_l6n3p")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.00025748),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0357143, 0.0714286, 0.107143, 0.142857, 0.178571, 0.214286),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 2, 3, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.341176), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wpjfl"]
+resource_name = "die"
+length = 2.0
+step = 0.2222
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("13_olqyp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2222, 0.4444, 0.6666, 0.8888, 1.111, 1.3332, 1.5554, 1.7776),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
 [sub_resource type="Animation" id="Animation_igrcy"]
 resource_name = "downAttack"
 length = 0.35
@@ -632,100 +726,6 @@ tracks/2/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 }
 
-[sub_resource type="Animation" id="Animation_ypfnu"]
-resource_name = "dash"
-length = 0.25
-step = 0.0357
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("12_l6n3p")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:hframes")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.00025748),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [8]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.0357143, 0.0714286, 0.107143, 0.142857, 0.178571, 0.214286),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 2, 3, 2]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:self_modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0.341176), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_wpjfl"]
-resource_name = "die"
-length = 2.0
-step = 0.2222
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("13_olqyp")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:hframes")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [9]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2222, 0.4444, 0.6666, 0.8888, 1.111, 1.3332, 1.5554, 1.7776),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x3wgy"]
 _data = {
 &"RESET": SubResource("Animation_fkybt"),
@@ -776,6 +776,7 @@ font_name = "Teeny Tiny Pixls"
 style_name = "Regular"
 subpixel_positioning = 0
 msdf_pixel_range = 8
+msdf_size = 128
 cache/0/16/0/ascent = 16.0
 cache/0/16/0/descent = 4.0
 cache/0/16/0/underline_position = -1.20313
@@ -890,9 +891,9 @@ font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu2lt"]
 bg_color = Color(0.678431, 0.454902, 0, 0)
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 
@@ -903,10 +904,8 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_pu2lt"]
 font = ExtResource("12_pu2lt")
@@ -925,10 +924,8 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_h4iuc"]
 font = SubResource("FontFile_bi64h")
@@ -987,8 +984,9 @@ libraries = {
 &"": SubResource("AnimationLibrary_x3wgy")
 }
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initialState")]
 script = ExtResource("4_x3wgy")
+initialState = NodePath("ground")
 metadata/_custom_type_script = "uid://b0vqgqhmb8flk"
 
 [node name="ground" type="Node" parent="StateMachine"]

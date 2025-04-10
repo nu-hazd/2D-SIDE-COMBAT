@@ -1,16 +1,14 @@
 class_name StateMachine
 extends Node
 
-@onready var ground : GroundState = $ground
+@export var initialState : BaseState 
 @onready var animation_tree: AnimationTree = $"../AnimationTree"
 
 var currentState : BaseState
 
 # Called when the node enters the scene tree for the first time.
 func ready() -> void:
-	animation_tree["parameters/conditions/ground"] = true
-	animation_tree["parameters/conditions/air"]  = false
-	currentState = ground
+	currentState = initialState
 	currentState.onEnter()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

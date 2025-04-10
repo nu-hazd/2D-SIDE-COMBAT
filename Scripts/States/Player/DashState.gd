@@ -18,6 +18,7 @@ func onEnter() -> void:
 	playerReference.iFrames = 0.10
 	animation_tree["parameters/conditions/dash"] = true
 func onExit() -> void:
+	playerReference.velocity.x = sign(playerReference.velocity.x)*300
 	animation_tree["parameters/conditions/dash"] = false
 func process(_delta : float) -> void:
 		dash_duration -= _delta
