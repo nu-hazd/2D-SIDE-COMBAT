@@ -55,11 +55,11 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ukyrk"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_tx1dd")
-blend_point_0/pos = 0.0
+blend_point_0/pos = 0.06
 blend_point_1/node = SubResource("AnimationNodeAnimation_pu2lt")
 blend_point_1/pos = 0.51
 blend_point_2/node = SubResource("AnimationNodeAnimation_8erm5")
-blend_point_2/pos = 0.01
+blend_point_2/pos = 0.13
 snap = 0.01
 blend_mode = 1
 
@@ -163,9 +163,9 @@ states/block/position = Vector2(423, 224)
 states/dash/node = SubResource("AnimationNodeAnimation_l6n3p")
 states/dash/position = Vector2(156, -3)
 states/parry/node = SubResource("AnimationNodeAnimation_wpjfl")
-states/parry/position = Vector2(423, 336)
+states/parry/position = Vector2(423, 337)
 transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_qqcod"), "Ground", "Air", SubResource("AnimationNodeStateMachineTransition_ukyrk"), "Air", "Ground", SubResource("AnimationNodeStateMachineTransition_7dp3o"), "Ground", "block", SubResource("AnimationNodeStateMachineTransition_igrcy"), "Air", "block", SubResource("AnimationNodeStateMachineTransition_fs7ks"), "block", "Ground", SubResource("AnimationNodeStateMachineTransition_l6n3p"), "block", "Air", SubResource("AnimationNodeStateMachineTransition_olqyp"), "Ground", "attack", SubResource("AnimationNodeStateMachineTransition_wpjfl"), "Air", "attack", SubResource("AnimationNodeStateMachineTransition_bi64h"), "attack", "Ground", SubResource("AnimationNodeStateMachineTransition_2ijsl"), "attack", "Air", SubResource("AnimationNodeStateMachineTransition_p1odr"), "block", "attack", SubResource("AnimationNodeStateMachineTransition_0gysh"), "attack", "block", SubResource("AnimationNodeStateMachineTransition_vfarp"), "block", "parry", SubResource("AnimationNodeStateMachineTransition_y6uwr"), "parry", "block", SubResource("AnimationNodeStateMachineTransition_83xs0"), "Ground", "dash", SubResource("AnimationNodeStateMachineTransition_ypfnu"), "dash", "Ground", SubResource("AnimationNodeStateMachineTransition_xuaoq"), "dash", "Air", SubResource("AnimationNodeStateMachineTransition_wohnl"), "Air", "dash", SubResource("AnimationNodeStateMachineTransition_36dho")]
-graph_offset = Vector2(-166, -90)
+graph_offset = Vector2(-316, -140)
 
 [sub_resource type="Animation" id="Animation_fkybt"]
 length = 0.001
