@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatsResource" load_steps=2 format=3 uid="uid://bw75xgovv3f3l"]
+
+[ext_resource type="Script" uid="uid://b2tvwamk1dpk6" path="res://Scripts/Resources/stats.gd" id="1_10mfn"]
+
+[resource]
+script = ExtResource("1_10mfn")
+maxHealth = 20.0
+maxStamina = 30.0
+physicalAttack = 0.0
+magicalAttack = 0.0
+physicalDefense = 0.5
+magicalDefense = 0.0
+maxPoise = 2.0
+maxSpeed = 300.0
+iFrameDuration = 0.3
+metadata/_custom_type_script = "uid://b2tvwamk1dpk6"

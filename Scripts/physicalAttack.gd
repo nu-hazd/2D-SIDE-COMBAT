@@ -24,7 +24,7 @@ func _ready() -> void:
 		TARGET.BOTH:
 			set_collision_mask_value(6, true)
 			set_collision_mask_value(7, true)
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if active:
 		for combatant in combatantsInsideAttack:
 			var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)

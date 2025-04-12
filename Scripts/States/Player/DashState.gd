@@ -3,7 +3,7 @@ extends BaseState
 
 @export var dash_speed : int = 300
 @export var stamina_cost : int = 20
-var dash_duration : float = 0.10
+var dash_duration : float = 0.20
 @onready var ground: GroundState = $"../ground"
 @onready var air: AirState = $"../air"
 
@@ -12,10 +12,11 @@ func onEnter() -> void:
 	playerReference.consumeStamina(20)
 	var direction : float = Input.get_axis("left","right")
 	if direction == 0: 
-		direction = 1
+		print(playerReference.sprite_2d.scale.x)
+		direction = playerReference.sprite_2d.scale.x
 	playerReference.velocity.x = direction * dash_speed
-	dash_duration = 0.10
-	playerReference.iFrames = 0.10
+	dash_duration = 0.20
+	playerReference.iFrames = 0.20
 	animation_tree["parameters/conditions/dash"] = true
 func onExit() -> void:
 	playerReference.velocity.x = sign(playerReference.velocity.x)*300

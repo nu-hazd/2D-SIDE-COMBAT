@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bx15gjn7p3a77"]
 
-[ext_resource type="Script" uid="uid://tuug7qaybiys" path="res://Scripts/enemy.gd" id="1_ibawn"]
-[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="2_4c7xh"]
+[ext_resource type="Script" uid="uid://tuug7qaybiys" path="res://Scripts/Combatants/Enemies/enemy.gd" id="1_ibawn"]
+[ext_resource type="Script" uid="uid://daiqkaytpmly2" path="res://Scripts/States/Enemies/StateMachineEnemy.gd" id="2_yikii"]
 
 [node name="AbstractEnemy" type="CharacterBody2D"]
 collision_layer = 48
@@ -16,6 +16,6 @@ anim_player = NodePath("../AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
-[node name="StateMachine" type="Node" parent="."]
-script = ExtResource("2_4c7xh")
-metadata/_custom_type_script = "uid://b0vqgqhmb8flk"
+[node name="StateMachineEnemy" type="Node" parent="."]
+script = ExtResource("2_yikii")
+metadata/_custom_type_script = "uid://daiqkaytpmly2"

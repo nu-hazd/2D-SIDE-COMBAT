@@ -24,6 +24,7 @@ func ready():
 	self.maxStamina = baseStats.maxStamina
 	self.currentStamina = maxStamina
 	self.physicalAttack = baseStats.physicalAttack
+	self.physicalDefense = baseStats.physicalDefense
 	self.magicalAttack = baseStats.magicalAttack
 	self.magicalDefense = baseStats.magicalDefense
 	self.maxPoise = baseStats.maxPoise
@@ -36,8 +37,10 @@ func process(delta):
 func damage(dmg : float):
 	self.currentHealth -= dmg
 	iFrames = iFramesDuration
-func heal(heal : float):
-	self.currentHealth += heal
+	if currentHealth <= 0:
+		queue_free()
+func heal(healAmount : float):
+	self.currentHealth += healAmount
 func consumeStamina(staminaAmount : float):
 	self.currentStamina = max(0,self.currentStamina-staminaAmount)
 func grantStamina(staminaAmount : float):

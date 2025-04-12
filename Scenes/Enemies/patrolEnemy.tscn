@@ -1,15 +1,22 @@
-[gd_scene load_steps=40 format=3 uid="uid://cjueg6g4gqgb3"]
+[gd_scene load_steps=49 format=3 uid="uid://cjueg6g4gqgb3"]
 
 [ext_resource type="PackedScene" uid="uid://bx15gjn7p3a77" path="res://Scenes/Enemies/abstractEnemy.tscn" id="1_rh61k"]
+[ext_resource type="Script" uid="uid://bosjfamymdors" path="res://Scripts/Combatants/Enemies/PatrolEnemy.gd" id="2_l7qge"]
 [ext_resource type="Texture2D" uid="uid://crdlxbqkn5msv" path="res://Assets/Enemies/Samurai #6 2D Pixel Art v1.1/IDLE.png" id="2_q4kxc"]
+[ext_resource type="Resource" uid="uid://bw75xgovv3f3l" path="res://Resources/BaseStats/patrolEnemyBaseStats.tres" id="3_5uj28"]
 [ext_resource type="Texture2D" uid="uid://btxe3w8mx55sm" path="res://Assets/Enemies/Samurai #6 2D Pixel Art v1.1/DEATH.png" id="3_qrb03"]
 [ext_resource type="Texture2D" uid="uid://bys6774tvor8e" path="res://Assets/Enemies/Samurai #6 2D Pixel Art v1.1/RUN.png" id="4_q1n3m"]
 [ext_resource type="Texture2D" uid="uid://bnl0ytjrcsbup" path="res://Assets/Enemies/Samurai #6 2D Pixel Art v1.1/JUMP.png" id="5_36uj8"]
 [ext_resource type="Texture2D" uid="uid://glw42l0mwqy8" path="res://Assets/Enemies/Samurai #6 2D Pixel Art v1.1/ATTACK 3.png" id="6_q1n3m"]
-[ext_resource type="Script" uid="uid://cvia4lbddd14c" path="res://Scripts/States/patrolEnemy/PatrolEnemyIdleState.gd" id="7_36uj8"]
+[ext_resource type="Script" uid="uid://cvia4lbddd14c" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyIdleState.gd" id="7_36uj8"]
+[ext_resource type="Script" uid="uid://c1elyoyecnwuw" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyPatrolState.gd" id="10_62vhj"]
+[ext_resource type="Script" uid="uid://dnx5abc7h1psy" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyAttackWindupState.gd" id="11_lwg58"]
+[ext_resource type="Script" uid="uid://crvostf18epnj" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyChaseState.gd" id="11_rki88"]
+[ext_resource type="Script" uid="uid://c47gpfu2xllv2" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyAttackState.gd" id="12_rki88"]
+[ext_resource type="PackedScene" uid="uid://msqnl0ixym7n" path="res://Scenes/Attacks/abstractAttack.tscn" id="14_8rbrx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8v5fv"]
-height = 42.0
+height = 32.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q1n3m"]
 animation = &"attackGround"
@@ -405,9 +412,19 @@ _data = {
 &"run": SubResource("Animation_5uj28")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uj28"]
+radius = 29.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8rbrx"]
+radius = 20.0
+
 [node name="patrolEnemy" instance=ExtResource("1_rh61k")]
+script = ExtResource("2_l7qge")
+patrolRadius = 512
+baseStats = ExtResource("3_5uj28")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 3)
 shape = SubResource("CapsuleShape2D_8v5fv")
 
 [node name="Sprite2D" parent="." index="1"]
@@ -427,20 +444,56 @@ libraries = {
 &"": SubResource("AnimationLibrary_rr6b1")
 }
 
-[node name="Idle" type="Node" parent="StateMachine" index="0"]
+[node name="StateMachineEnemy" parent="." index="4" node_paths=PackedStringArray("initialState")]
+initialState = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachineEnemy" index="0"]
 script = ExtResource("7_36uj8")
 
-[node name="Patrol" type="Node" parent="StateMachine" index="1"]
-script = ExtResource("7_36uj8")
+[node name="Patrol" type="Node" parent="StateMachineEnemy" index="1"]
+script = ExtResource("10_62vhj")
+patrolDuration = 4.0
 
-[node name="AttackWindup" type="Node" parent="StateMachine" index="2"]
-script = ExtResource("7_36uj8")
+[node name="Chase" type="Node" parent="StateMachineEnemy" index="2"]
+script = ExtResource("11_rki88")
 
-[node name="Attack" type="Node" parent="StateMachine" index="3"]
-script = ExtResource("7_36uj8")
+[node name="AttackWindup" type="Node" parent="StateMachineEnemy" index="3"]
+script = ExtResource("11_lwg58")
+
+[node name="Attack" type="Node" parent="StateMachineEnemy" index="4"]
+script = ExtResource("12_rki88")
 
 [node name="vision" type="RayCast2D" parent="." index="5"]
-rotation = 4.71239
-exclude_parent = false
-target_position = Vector2(1.20441e-06, 101)
+position = Vector2(0, -5)
+scale = Vector2(1, 15)
+target_position = Vector2(128, 0)
 collision_mask = 80
+
+[node name="groundChecker" type="RayCast2D" parent="." index="6"]
+target_position = Vector2(15, 21)
+collision_mask = 16
+
+[node name="hp" type="Label" parent="." index="7"]
+offset_left = -19.0
+offset_top = -32.0
+offset_right = 21.0
+offset_bottom = -9.0
+
+[node name="attackPlayerRange" type="Area2D" parent="." index="8"]
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackPlayerRange" index="0"]
+shape = SubResource("CircleShape2D_5uj28")
+
+[node name="groundAttack" parent="." index="9" node_paths=PackedStringArray("userReference") instance=ExtResource("14_8rbrx")]
+baseDamage = 10.0
+userReference = NodePath("..")
+target = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="groundAttack" index="1"]
+position = Vector2(25, 3)
+shape = SubResource("CircleShape2D_8rbrx")
+
+[connection signal="body_entered" from="attackPlayerRange" to="." method="_on_attack_player_range_body_entered"]
+[connection signal="body_exited" from="attackPlayerRange" to="." method="_on_attack_player_range_body_exited"]

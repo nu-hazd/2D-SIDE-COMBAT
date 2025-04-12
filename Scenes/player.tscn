@@ -1,11 +1,11 @@
-[gd_scene load_steps=83 format=4 uid="uid://cevs4d3lnks06"]
+[gd_scene load_steps=82 format=4 uid="uid://cevs4d3lnks06"]
 
 [ext_resource type="Texture2D" uid="uid://b7uofy25stnue" path="res://Assets/Player/IDLE.png" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://cgxpxjhsjuf87" path="res://Assets/Player/RUN.png" id="1_vgqql"]
-[ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/player.gd" id="1_x3wgy"]
+[ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/Combatants/player.gd" id="1_x3wgy"]
 [ext_resource type="Resource" uid="uid://ngyiat1g7qa0" path="res://Resources/BaseStats/playerBaseStats.tres" id="2_gymyn"]
 [ext_resource type="Texture2D" uid="uid://bwm3gg46ttd87" path="res://Assets/Player/WALK.png" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachine.gd" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://c73cfvqh6u312" path="res://Assets/Player/JUMP-START.png" id="5_8erm5"]
 [ext_resource type="Script" uid="uid://ntaan3127mym" path="res://Scripts/States/Player/GroundState.gd" id="6_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dp31l8ii423pu" path="res://Assets/Player/JUMP-FALL.png" id="6_f1ek2"]
@@ -946,11 +946,8 @@ corner_radius_bottom_right = 5
 radius = 16.0
 height = 54.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_olqyp"]
-radius = 5.0
-
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 16
+collision_layer = 80
 collision_mask = 16
 script = ExtResource("1_x3wgy")
 baseStats = ExtResource("2_gymyn")
@@ -1147,6 +1144,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ukyrk")
 show_percentage = false
 
 [node name="playerAttack" parent="." node_paths=PackedStringArray("userReference") instance=ExtResource("15_h4iuc")]
+baseDamage = 10.0
 activeDurationSeconds = 0.214
 userReference = NodePath("..")
 
@@ -1154,9 +1152,3 @@ userReference = NodePath("..")
 position = Vector2(20, 0)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_fd4e3")
-
-[node name="upSwing" parent="." instance=ExtResource("15_h4iuc")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="upSwing"]
-position = Vector2(0, -34)
-shape = SubResource("CapsuleShape2D_olqyp")
