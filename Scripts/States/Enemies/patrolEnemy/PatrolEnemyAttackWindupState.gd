@@ -1,6 +1,7 @@
 class_name PatrolEnemyAttackWindupState
 extends BaseStateEnemy
 @onready var attack: PatrolEnemyAttackState = $"../Attack"
+@onready var idle: PatrolEnemyIdleState = $"../Idle"
 
 var waitTime : float = 0.5
 func onEnter() -> void:
@@ -14,5 +15,8 @@ func onExit() -> void:
 func process(_delta : float) -> void:
 	waitTime-=_delta
 	if waitTime <= 0:
-		nextState = attack
+		if enemyReference.playerInRange():
+			nextState = attack
+		else:
+			nextState = idle
 	

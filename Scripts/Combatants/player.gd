@@ -7,11 +7,15 @@ extends Combatant
 func _ready() -> void:
 	super.ready()
 	state_machine.ready()
+	$CanvasLayer/PlayerHud.visible = true
 
 func _process(delta: float) -> void:
-	$state.text = state_machine.currentState.name 
+	super.process(delta)
+	$state.text = str(currentHealth)
+	$fram.text = str(iFrames)
 	state_machine.process(delta)
 	updateHud()
+	handle_display()
 	if (Input.is_action_just_pressed("down")):
 		position.y += 1
 	if velocity.x < 0:
@@ -21,7 +25,7 @@ func _process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += get_gravity().y*delta
 	if Input.is_action_just_pressed("debug"):
-		testHud()
+		print($playerAttack.combatantsInsideAttack.size())
 	move_and_slide()
 
 func updateHud():
@@ -41,3 +45,13 @@ func testHud():
 	currentPoise = randf_range(1,maxPoise)
 func isBlocking() -> bool:
 	return state_machine.currentState is BlockState
+
+func isParrying() -> bool:
+	return state_machine.currentState is BlockState and $StateMachine/block.parryWindow > 0
+func handle_display() -> void:
+	if velocity.x < 0:
+		sprite_2d.scale.x = -1
+		$playerAttack.scale.x = -1
+	elif  velocity.x > 0:
+		sprite_2d.scale.x = 1
+		$playerAttack.scale.x = 1

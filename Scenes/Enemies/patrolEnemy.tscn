@@ -156,8 +156,8 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_8v5fv"]
 resource_name = "attackGround"
-length = 0.7
-step = 0.2222
+length = 0.3
+step = 0.075
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -189,7 +189,7 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"times": PackedFloat32Array(0, 0.0769231, 0.153846, 0.230769),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [3, 4, 5, 6]
@@ -488,6 +488,7 @@ shape = SubResource("CircleShape2D_5uj28")
 
 [node name="groundAttack" parent="." index="9" node_paths=PackedStringArray("userReference") instance=ExtResource("14_8rbrx")]
 baseDamage = 10.0
+activeDurationSeconds = 0.1
 userReference = NodePath("..")
 target = 1
 

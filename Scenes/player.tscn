@@ -958,6 +958,12 @@ offset_top = -48.0
 offset_right = 38.0
 offset_bottom = -25.0
 
+[node name="fram" type="Label" parent="."]
+offset_left = 55.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 5.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_cvnsp")
 
@@ -1013,6 +1019,7 @@ acceleration = 0.05
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(14, -18)
+enabled = false
 zoom = Vector2(5.49, 5.49)
 position_smoothing_enabled = true
 drag_vertical_enabled = true
@@ -1023,6 +1030,7 @@ editor_draw_drag_margin = true
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PlayerHud" type="Control" parent="CanvasLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1144,6 +1152,8 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ukyrk")
 show_percentage = false
 
 [node name="playerAttack" parent="." node_paths=PackedStringArray("userReference") instance=ExtResource("15_h4iuc")]
+collision_layer = 32
+collision_mask = 32
 baseDamage = 10.0
 activeDurationSeconds = 0.214
 userReference = NodePath("..")

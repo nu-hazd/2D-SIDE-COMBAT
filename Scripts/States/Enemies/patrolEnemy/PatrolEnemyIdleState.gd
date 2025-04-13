@@ -4,6 +4,8 @@ extends BaseStateEnemy
 @onready var attack_windup: PatrolEnemyAttackWindupState = $"../AttackWindup"
 @onready var patrol: PatrolEnemyPatrolState = $"../Patrol"
 @onready var vision: RayCast2D = $"../../vision"
+@onready var chase: PatrolEnemyChaseState = $"../Chase"
+
 var waitTime : float
 
 func onEnter() -> void:
@@ -20,6 +22,8 @@ func process(_delta : float) -> void:
 		nextState = patrol
 	elif enemyReference.playerInRange():
 		nextState = attack_windup
+	elif enemyReference.seesPlayer():
+		nextState = chase
 
 		
 	

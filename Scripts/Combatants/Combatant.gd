@@ -49,6 +49,7 @@ func grantStamina(staminaAmount : float):
 func isInvincible() -> bool:
 	return iFrames > 0
 
-
+func isParrying() -> bool:
+	return false
 func isBlocking() -> bool:
 	return false

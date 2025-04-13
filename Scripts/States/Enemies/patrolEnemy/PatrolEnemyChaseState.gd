@@ -28,5 +28,7 @@ func process(_delta : float) -> void:
 		nextState = idle
 	elif enemyReference.playerInRange():
 		nextState = attack_windup
+	elif !enemyReference.ground_checker.get_collider():
+		enemyReference.velocity.x = 0
 	else:
-		enemyReference.velocity.x = enemyReference.maxSpeed*_delta*1.5*sign(lastKnownX-enemyReference.global_position.x)
+		enemyReference.velocity.x = enemyReference.maxSpeed*_delta*2*sign(lastKnownX-enemyReference.global_position.x)

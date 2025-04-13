@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	if !is_on_floor():
 		velocity.y += get_gravity().y*delta
 	iFrames = max(0,iFrames-delta)
-	$hp.text = str(state_machine_enemy.currentState.name)
+	$hp.text = str(currentPoise)
 	move_and_slide()
 
 func seesPlayer() -> bool:
@@ -53,3 +53,5 @@ func facePlayer() -> void:
 	velocity.x = sign(playerReference.global_position.x - global_position.x )*0.001
 	handle_display()
 	velocity.x = 0
+func isParrying() -> bool:
+	return false
