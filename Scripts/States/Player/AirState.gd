@@ -11,6 +11,7 @@ func onEnter() -> void:
 func onExit() -> void:
 	animation_tree["parameters/conditions/air"] = false
 func process(_delta : float) -> void:
+
 	if playerReference.is_on_floor():
 		var direction : float = Input.get_axis("left","right")
 		if direction != 0:

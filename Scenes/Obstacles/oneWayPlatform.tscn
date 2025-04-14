@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ckw64a15uoqti"]
 
-[ext_resource type="Texture2D" uid="uid://dcn2t0qih87sk" path="res://Assets/Legacy-Fantasy - High Forest 2.3/Assets/Tiles.png" id="1_dbvx0"]
+[ext_resource type="Texture2D" uid="uid://dcn2t0qih87sk" path="res://Assets/TileSets/Tiles.png" id="1_dbvx0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_phsdv"]
 size = Vector2(46, 12)

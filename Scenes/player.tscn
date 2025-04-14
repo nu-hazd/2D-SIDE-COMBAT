@@ -1,11 +1,11 @@
-[gd_scene load_steps=83 format=4 uid="uid://cevs4d3lnks06"]
+[gd_scene load_steps=82 format=4 uid="uid://cevs4d3lnks06"]
 
 [ext_resource type="Texture2D" uid="uid://b7uofy25stnue" path="res://Assets/Player/IDLE.png" id="1_v0iea"]
 [ext_resource type="Texture2D" uid="uid://cgxpxjhsjuf87" path="res://Assets/Player/RUN.png" id="1_vgqql"]
-[ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/player.gd" id="1_x3wgy"]
+[ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/Combatants/player.gd" id="1_x3wgy"]
 [ext_resource type="Resource" uid="uid://ngyiat1g7qa0" path="res://Resources/BaseStats/playerBaseStats.tres" id="2_gymyn"]
 [ext_resource type="Texture2D" uid="uid://bwm3gg46ttd87" path="res://Assets/Player/WALK.png" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachine.gd" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://c73cfvqh6u312" path="res://Assets/Player/JUMP-START.png" id="5_8erm5"]
 [ext_resource type="Script" uid="uid://ntaan3127mym" path="res://Scripts/States/Player/GroundState.gd" id="6_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dp31l8ii423pu" path="res://Assets/Player/JUMP-FALL.png" id="6_f1ek2"]
@@ -55,11 +55,11 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ukyrk"]
 blend_point_0/node = SubResource("AnimationNodeAnimation_tx1dd")
-blend_point_0/pos = 0.0
+blend_point_0/pos = 0.06
 blend_point_1/node = SubResource("AnimationNodeAnimation_pu2lt")
 blend_point_1/pos = 0.51
 blend_point_2/node = SubResource("AnimationNodeAnimation_8erm5")
-blend_point_2/pos = 0.01
+blend_point_2/pos = 0.13
 snap = 0.01
 blend_mode = 1
 
@@ -163,9 +163,9 @@ states/block/position = Vector2(423, 224)
 states/dash/node = SubResource("AnimationNodeAnimation_l6n3p")
 states/dash/position = Vector2(156, -3)
 states/parry/node = SubResource("AnimationNodeAnimation_wpjfl")
-states/parry/position = Vector2(423, 336)
+states/parry/position = Vector2(423, 337)
 transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_qqcod"), "Ground", "Air", SubResource("AnimationNodeStateMachineTransition_ukyrk"), "Air", "Ground", SubResource("AnimationNodeStateMachineTransition_7dp3o"), "Ground", "block", SubResource("AnimationNodeStateMachineTransition_igrcy"), "Air", "block", SubResource("AnimationNodeStateMachineTransition_fs7ks"), "block", "Ground", SubResource("AnimationNodeStateMachineTransition_l6n3p"), "block", "Air", SubResource("AnimationNodeStateMachineTransition_olqyp"), "Ground", "attack", SubResource("AnimationNodeStateMachineTransition_wpjfl"), "Air", "attack", SubResource("AnimationNodeStateMachineTransition_bi64h"), "attack", "Ground", SubResource("AnimationNodeStateMachineTransition_2ijsl"), "attack", "Air", SubResource("AnimationNodeStateMachineTransition_p1odr"), "block", "attack", SubResource("AnimationNodeStateMachineTransition_0gysh"), "attack", "block", SubResource("AnimationNodeStateMachineTransition_vfarp"), "block", "parry", SubResource("AnimationNodeStateMachineTransition_y6uwr"), "parry", "block", SubResource("AnimationNodeStateMachineTransition_83xs0"), "Ground", "dash", SubResource("AnimationNodeStateMachineTransition_ypfnu"), "dash", "Ground", SubResource("AnimationNodeStateMachineTransition_xuaoq"), "dash", "Air", SubResource("AnimationNodeStateMachineTransition_wohnl"), "Air", "dash", SubResource("AnimationNodeStateMachineTransition_36dho")]
-graph_offset = Vector2(-166, -90)
+graph_offset = Vector2(-316, -140)
 
 [sub_resource type="Animation" id="Animation_fkybt"]
 length = 0.001
@@ -946,11 +946,8 @@ corner_radius_bottom_right = 5
 radius = 16.0
 height = 54.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_olqyp"]
-radius = 5.0
-
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 16
+collision_layer = 80
 collision_mask = 16
 script = ExtResource("1_x3wgy")
 baseStats = ExtResource("2_gymyn")
@@ -960,6 +957,12 @@ offset_left = -24.0
 offset_top = -48.0
 offset_right = 38.0
 offset_bottom = -25.0
+
+[node name="fram" type="Label" parent="."]
+offset_left = 55.0
+offset_top = -18.0
+offset_right = 117.0
+offset_bottom = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_cvnsp")
@@ -1016,6 +1019,7 @@ acceleration = 0.05
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(14, -18)
+enabled = false
 zoom = Vector2(5.49, 5.49)
 position_smoothing_enabled = true
 drag_vertical_enabled = true
@@ -1026,6 +1030,7 @@ editor_draw_drag_margin = true
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PlayerHud" type="Control" parent="CanvasLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1147,6 +1152,9 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ukyrk")
 show_percentage = false
 
 [node name="playerAttack" parent="." node_paths=PackedStringArray("userReference") instance=ExtResource("15_h4iuc")]
+collision_layer = 32
+collision_mask = 32
+baseDamage = 10.0
 activeDurationSeconds = 0.214
 userReference = NodePath("..")
 
@@ -1154,9 +1162,3 @@ userReference = NodePath("..")
 position = Vector2(20, 0)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_fd4e3")
-
-[node name="upSwing" parent="." instance=ExtResource("15_h4iuc")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="upSwing"]
-position = Vector2(0, -34)
-shape = SubResource("CapsuleShape2D_olqyp")

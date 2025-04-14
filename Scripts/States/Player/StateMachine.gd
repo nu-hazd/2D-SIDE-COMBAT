@@ -1,7 +1,7 @@
 class_name StateMachine
 extends Node
 
-@export var initialState : BaseState 
+@export var initialState : BaseState
 @onready var animation_tree: AnimationTree = $"../AnimationTree"
 
 var currentState : BaseState

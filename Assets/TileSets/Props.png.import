@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcn2t0qih87sk"
-path="res://.godot/imported/Tiles.png-970b67ea024c911f5ede1574fbd4aac4.ctex"
+uid="uid://chtxuexfaob7g"
+path="res://.godot/imported/Props.png-7ce25274172bac28aa9d89d236255ff6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Legacy-Fantasy - High Forest 2.3/Assets/Tiles.png"
-dest_files=["res://.godot/imported/Tiles.png-970b67ea024c911f5ede1574fbd4aac4.ctex"]
+source_file="res://Assets/TileSets/Props.png"
+dest_files=["res://.godot/imported/Props.png-7ce25274172bac28aa9d89d236255ff6.ctex"]
 
 [params]
 

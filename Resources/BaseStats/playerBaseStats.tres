@@ -12,4 +12,5 @@ physicalDefense = 0.0
 magicalDefense = 0.0
 maxPoise = 10.0
 maxSpeed = 300.0
+iFrameDuration = 0.3
 metadata/_custom_type_script = "uid://b2tvwamk1dpk6"

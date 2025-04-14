@@ -24,11 +24,15 @@ func _ready() -> void:
 		TARGET.BOTH:
 			set_collision_mask_value(6, true)
 			set_collision_mask_value(7, true)
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if active:
 		for combatant in combatantsInsideAttack:
-			var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
-			if !combatant.isInvincible() && !combatant.isBlocking():
+			if combatant.isParrying():
+				userReference.currentPoise += baseDamage*poiseDamage
+			elif combatant.isBlocking():
+				combatant.currentPoise += baseDamage*poiseDamage
+			elif !combatant.isInvincible():
+				var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
 				combatant.damage(damageToDo)
 func attack() -> void:
 	active_duration.wait_time = activeDurationSeconds
