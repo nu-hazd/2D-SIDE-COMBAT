@@ -1,0 +1,137 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnbjuiog4uldt"]
+
+[ext_resource type="PackedScene" uid="uid://bximd3pm8xqkw" path="res://Scenes/Obstacles/wallJumpArea.tscn" id="1_vngup"]
+[ext_resource type="PackedScene" uid="uid://cevs4d3lnks06" path="res://Scenes/player.tscn" id="2_xv2hn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_383fe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmixn"]
+size = Vector2(20, 116.5)
+
+[node name="PlatformerRoom" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(24, 118)
+scale = Vector2(13.9113, 8.81826)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(278, 69)
+scale = Vector2(5.78104, 3.90291)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(476, 30)
+scale = Vector2(5.78104, 3.90291)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D3"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(632, -84)
+rotation = 1.5708
+scale = Vector2(5.78104, 3.90291)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D4"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(501, -142)
+rotation = 1.5708
+scale = Vector2(5.78104, 3.90291)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D5"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="."]
+position = Vector2(628, -242)
+rotation = 1.5708
+scale = Vector2(5.78104, 3.90291)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6"]
+shape = SubResource("RectangleShape2D_383fe")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D6"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_xv2hn")]
+position = Vector2(500, -31)
+
+[node name="WallJumpArea" parent="." instance=ExtResource("1_vngup")]
+position = Vector2(608, -83)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallJumpArea"]
+position = Vector2(-7, -0.25)
+shape = SubResource("RectangleShape2D_xmixn")
+
+[node name="WallJumpArea3" parent="." instance=ExtResource("1_vngup")]
+position = Vector2(603, -241)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallJumpArea3"]
+position = Vector2(-7, -0.25)
+shape = SubResource("RectangleShape2D_xmixn")
+
+[node name="WallJumpArea2" parent="." instance=ExtResource("1_vngup")]
+position = Vector2(526, -143)
+rotation = -3.13965
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallJumpArea2"]
+position = Vector2(-7, -0.25)
+shape = SubResource("RectangleShape2D_xmixn")
