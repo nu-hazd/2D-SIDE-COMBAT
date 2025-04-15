@@ -13,7 +13,7 @@ func onEnter() -> void:
 	if enemyReference.seesPlayer():
 		lastKnownX  = enemyReference.vision.get_collider().global_position.x
 	else:
-		lastKnownX = enemyReference.global_positionl.x
+		lastKnownX = enemyReference.global_position.x
 	interestTimer = patience
 	animation_tree["parameters/conditions/run"] = true
 func onExit() -> void:

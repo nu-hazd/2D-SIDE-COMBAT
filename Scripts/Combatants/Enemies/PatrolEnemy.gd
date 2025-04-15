@@ -50,7 +50,10 @@ func handle_display() -> void:
 		$groundChecker.scale.x = 1
 		$groundAttack.scale.x = 1
 func facePlayer() -> void:
-	velocity.x = sign(playerReference.global_position.x - global_position.x )*0.001
+	if playerReference:
+		velocity.x = sign(playerReference.global_position.x - global_position.x )*0.001
+	else:
+		velocity.x = 0.001
 	handle_display()
 	velocity.x = 0
 func isParrying() -> bool:

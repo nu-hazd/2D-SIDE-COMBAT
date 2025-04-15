@@ -8,7 +8,7 @@ var patrolTime : float
 var direction : bool
 func onEnter() -> void:
 	nextState = null
-	direction= randi_range(0,0)
+	direction= randi_range(0,1)
 	patrolTime = randf_range(0.5, patrolDuration)
 	animation_tree["parameters/conditions/run"] = true
 func onExit() -> void:
@@ -30,4 +30,5 @@ func process(_delta : float) -> void:
 			enemyReference.velocity.x = enemyReference.maxSpeed * _delta
 		else:
 			enemyReference.velocity.x = -enemyReference.maxSpeed * _delta
+		enemyReference.handle_display()
 	

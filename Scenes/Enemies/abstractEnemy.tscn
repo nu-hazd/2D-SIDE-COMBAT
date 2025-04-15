@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://daiqkaytpmly2" path="res://Scripts/States/Enemies/StateMachineEnemy.gd" id="2_yikii"]
 
 [node name="AbstractEnemy" type="CharacterBody2D"]
-collision_layer = 48
-collision_mask = 48
+collision_layer = 32
+collision_mask = 16
 script = ExtResource("1_ibawn")
 metadata/_custom_type_script = "uid://b1b5k4iwfq3en"
 
