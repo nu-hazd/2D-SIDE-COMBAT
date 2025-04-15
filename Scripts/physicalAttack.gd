@@ -15,6 +15,8 @@ enum TARGET {
 @export var target : TARGET
 var active : bool = false
 var combatantsInsideAttack : Array[Combatant]
+var interactedCombatants : Array[Combatant] 
+	
 func _ready() -> void:
 	match target:
 		TARGET.ENEMY:
@@ -27,13 +29,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if active:
 		for combatant in combatantsInsideAttack:
-			if combatant.isParrying():
-				userReference.currentPoise += baseDamage*poiseDamage
-			elif combatant.isBlocking():
-				combatant.currentPoise += baseDamage*poiseDamage
-			elif !combatant.isInvincible():
-				var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
-				combatant.damage(damageToDo)
+			if !interactedCombatants.has(combatant):
+				if combatant.isParrying():
+					userReference.currentPoise += baseDamage*poiseDamage
+				elif combatant.isBlocking():
+					combatant.currentPoise += baseDamage*poiseDamage
+				elif !combatant.isInvincible():
+					var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
+					combatant.damage(damageToDo)
+				interactedCombatants.push_back(combatant)
 func attack() -> void:
 	active_duration.wait_time = activeDurationSeconds
 	active_duration.start()
@@ -48,4 +52,5 @@ func _on_body_exited(combatant: Combatant) -> void:
 func isActive() -> bool:
 	return active
 func _on_active_duration_timeout() -> void:
+	interactedCombatants.clear()
 	active = false

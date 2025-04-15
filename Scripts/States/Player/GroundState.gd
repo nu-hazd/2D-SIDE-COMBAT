@@ -24,7 +24,7 @@ func process(_delta : float) -> void:
 		else:
 			playerReference.grantStamina(5*_delta)
 			playerReference.velocity.x = lerp(playerReference.velocity.x, 0.0, friction)
-		if Input.is_action_just_pressed("jump"):
+		if playerReference.jumpBuffer > 0:
 			playerReference.consumeStamina(5)
 			playerReference.velocity.y += jumpPower 
 			nextState = air
@@ -35,6 +35,7 @@ func process(_delta : float) -> void:
 		elif Input.is_action_just_pressed("dash"):
 			nextState = dash
 	else:
+		playerReference.coyoteTime = 0.2
 		nextState = air
 	update_tree()
 

@@ -37,8 +37,7 @@ func process(delta):
 func damage(dmg : float):
 	self.currentHealth -= dmg
 	iFrames = iFramesDuration
-	if currentHealth <= 0:
-		queue_free()
+	
 func heal(healAmount : float):
 	self.currentHealth += healAmount
 func consumeStamina(staminaAmount : float):
