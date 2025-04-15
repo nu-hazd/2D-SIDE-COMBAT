@@ -12,6 +12,7 @@ func _ready() -> void:
 	super.ready()
 	state_machine.ready()
 	$CanvasLayer/PlayerHud.visible = true
+	sprite_2d.material.set("shader_parameter/tint", Color(10,10,10))
 
 func _process(delta: float) -> void:
 	super.process(delta)

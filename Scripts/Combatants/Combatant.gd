@@ -1,6 +1,7 @@
 class_name Combatant
 extends CharacterBody2D
 
+@onready var shader_handler: AnimationPlayer = $ShaderHandler
 @export var baseStats : StatsResource
 
 var maxHealth : float
@@ -37,7 +38,9 @@ func process(delta):
 func damage(dmg : float):
 	self.currentHealth -= dmg
 	iFrames = iFramesDuration
-	
+	shader_handler.play("damage")
+	if currentHealth <= 0:
+		self.die()
 func heal(healAmount : float):
 	self.currentHealth += healAmount
 func consumeStamina(staminaAmount : float):
@@ -47,7 +50,8 @@ func grantStamina(staminaAmount : float):
 
 func isInvincible() -> bool:
 	return iFrames > 0
-
+func die():
+	pass
 func isParrying() -> bool:
 	return false
 func isBlocking() -> bool:

@@ -444,25 +444,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_rr6b1")
 }
 
-[node name="StateMachineEnemy" parent="." index="4" node_paths=PackedStringArray("initialState")]
-initialState = NodePath("Idle")
-
-[node name="Idle" type="Node" parent="StateMachineEnemy" index="0"]
-script = ExtResource("7_36uj8")
-
-[node name="Patrol" type="Node" parent="StateMachineEnemy" index="1"]
-script = ExtResource("10_62vhj")
-patrolDuration = 4.0
-
-[node name="Chase" type="Node" parent="StateMachineEnemy" index="2"]
-script = ExtResource("11_rki88")
-
-[node name="AttackWindup" type="Node" parent="StateMachineEnemy" index="3"]
-script = ExtResource("11_lwg58")
-
-[node name="Attack" type="Node" parent="StateMachineEnemy" index="4"]
-script = ExtResource("12_rki88")
-
 [node name="vision" type="RayCast2D" parent="." index="5"]
 position = Vector2(0, -5)
 scale = Vector2(1, 15)
@@ -474,6 +455,7 @@ target_position = Vector2(15, 21)
 collision_mask = 16
 
 [node name="hp" type="Label" parent="." index="7"]
+visible = false
 offset_left = -19.0
 offset_top = -32.0
 offset_right = 21.0
@@ -495,6 +477,32 @@ target = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="groundAttack" index="1"]
 position = Vector2(25, 3)
 shape = SubResource("CircleShape2D_8rbrx")
+
+[node name="StateMachineEnemy" parent="." index="10" node_paths=PackedStringArray("initialState")]
+initialState = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachineEnemy" index="0"]
+script = ExtResource("7_36uj8")
+
+[node name="Patrol" type="Node" parent="StateMachineEnemy" index="1"]
+script = ExtResource("10_62vhj")
+patrolDuration = 4.0
+
+[node name="Chase" type="Node" parent="StateMachineEnemy" index="2"]
+script = ExtResource("11_rki88")
+
+[node name="AttackWindup" type="Node" parent="StateMachineEnemy" index="3"]
+script = ExtResource("11_lwg58")
+
+[node name="Attack" type="Node" parent="StateMachineEnemy" index="4"]
+script = ExtResource("12_rki88")
+
+[node name="EnemyHud" parent="." index="11"]
+offset_left = -48.0
+offset_top = -30.0
+offset_right = -48.0
+offset_bottom = -30.0
+scale = Vector2(0.216099, 0.28204)
 
 [connection signal="body_entered" from="attackPlayerRange" to="." method="_on_attack_player_range_body_entered"]
 [connection signal="body_exited" from="attackPlayerRange" to="." method="_on_attack_player_range_body_exited"]

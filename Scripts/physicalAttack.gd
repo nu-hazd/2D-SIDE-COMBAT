@@ -31,8 +31,10 @@ func _process(_delta: float) -> void:
 		for combatant in combatantsInsideAttack:
 			if !interactedCombatants.has(combatant):
 				if combatant.isParrying():
+					combatant.shader_handler.play("parry")
 					userReference.currentPoise += baseDamage*poiseDamage
 				elif combatant.isBlocking():
+					combatant.shader_handler.play("block")
 					combatant.currentPoise += baseDamage*poiseDamage
 				elif !combatant.isInvincible():
 					var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)

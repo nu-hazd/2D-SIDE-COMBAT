@@ -9,3 +9,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	state_machine_enemy.process(delta)
+	updateHud()
+
+func updateHud():
+	$EnemyHud/HP/hpBar.value = currentHealth / maxHealth * 100
+	$EnemyHud/POISE/poisebarLeft.value = currentPoise / maxPoise * 100
+	$EnemyHud/POISE/poisebarRight.value = currentPoise / maxPoise * 100

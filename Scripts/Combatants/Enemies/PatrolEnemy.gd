@@ -58,3 +58,5 @@ func facePlayer() -> void:
 	velocity.x = 0
 func isParrying() -> bool:
 	return false
+func die():
+	queue_free()
