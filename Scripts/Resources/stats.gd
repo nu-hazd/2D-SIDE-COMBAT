@@ -3,7 +3,6 @@ extends Resource
 
 
 @export var maxHealth : float = 100.0
-@export var maxStamina : float = 100.0
 @export var physicalAttack : float = 0.00
 @export var magicalAttack : float = 0.00
 @export var physicalDefense : float = 0.00

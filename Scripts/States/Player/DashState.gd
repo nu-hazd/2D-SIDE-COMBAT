@@ -9,10 +9,8 @@ var dash_duration : float = 0.20
 
 func onEnter() -> void:
 	nextState = null
-	playerReference.consumeStamina(20)
 	var direction : float = Input.get_axis("left","right")
 	if direction == 0: 
-		print(playerReference.sprite_2d.scale.x)
 		direction = playerReference.sprite_2d.scale.x
 	playerReference.velocity.x = direction * dash_speed
 	dash_duration = 0.20

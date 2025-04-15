@@ -8,7 +8,6 @@ enum TARGET {
 }
 @onready var active_duration: Timer = $activeDuration
 @export var baseDamage : float = 10.0
-@export var staminaCost : float = 5.0
 @export_range(0.0,1.0) var poiseDamage : float = 0.1
 @export var activeDurationSeconds : float = 1.0
 @export var userReference : Combatant
@@ -45,12 +44,11 @@ func attack() -> void:
 	active_duration.start()
 	active = true
 	
-
-
 func _on_body_entered(combatant: Combatant) -> void:
 	combatantsInsideAttack.push_back(combatant)
 func _on_body_exited(combatant: Combatant) -> void:
 	combatantsInsideAttack.erase(combatant)
+
 func isActive() -> bool:
 	return active
 func _on_active_duration_timeout() -> void:

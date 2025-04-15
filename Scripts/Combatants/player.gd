@@ -38,11 +38,9 @@ func updateHud():
 	#if currentPoise <= 0:
 		#$CanvasLayer/PlayerHud/POISE.visible = false
 	$CanvasLayer/PlayerHud/HP/hpBar.value = currentHealth / maxHealth * 100
-	$CanvasLayer/PlayerHud/STAMINA/staminaBar.value = currentStamina / maxStamina * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarLeft.value = currentPoise / maxPoise * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarRight.value = currentPoise / maxPoise * 100
 	$CanvasLayer/PlayerHud/HP/num.text = str(int(currentHealth)) + "/" + str(int(maxHealth))
-	$CanvasLayer/PlayerHud/STAMINA/num.text = str(int(currentStamina)) + "/" + str(int(maxStamina))
 
 
 func isBlocking() -> bool:
