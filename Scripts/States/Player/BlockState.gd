@@ -3,6 +3,8 @@ extends BaseState
 
 @onready var air: AirState =$"../air"
 @onready var ground: GroundState = $"../ground"
+@onready var stun: StunState = $"../stun"
+
 
 @onready var parryWindow = 0.3
 
@@ -15,7 +17,9 @@ func onExit() -> void:
 func process(_delta : float) -> void:
 	parryWindow -= _delta
 	playerReference.grantStamina(7*_delta)
-	if !Input.is_action_pressed("block"):
+	if playerReference.currentPoise >= playerReference.maxPoise:
+		nextState = stun
+	elif !Input.is_action_pressed("block"):
 		if playerReference.is_on_floor():
 			nextState = ground
 		else:
