@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://cjueg6g4gqgb3"]
+[gd_scene load_steps=54 format=3 uid="uid://cjueg6g4gqgb3"]
 
 [ext_resource type="PackedScene" uid="uid://bx15gjn7p3a77" path="res://Scenes/Enemies/abstractEnemy.tscn" id="1_rh61k"]
 [ext_resource type="Script" uid="uid://bosjfamymdors" path="res://Scripts/Combatants/Enemies/PatrolEnemy.gd" id="2_l7qge"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dnx5abc7h1psy" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyAttackWindupState.gd" id="11_lwg58"]
 [ext_resource type="Script" uid="uid://crvostf18epnj" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyChaseState.gd" id="11_rki88"]
 [ext_resource type="Script" uid="uid://c47gpfu2xllv2" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyAttackState.gd" id="12_rki88"]
+[ext_resource type="Script" uid="uid://b3vckcv2brmp2" path="res://Scripts/States/Enemies/patrolEnemy/PatrolEnemyStunState.gd" id="13_pj07j"]
 [ext_resource type="PackedScene" uid="uid://msqnl0ixym7n" path="res://Scenes/Attacks/abstractAttack.tscn" id="14_8rbrx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8v5fv"]
@@ -35,6 +36,9 @@ animation = &"jump"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5uj28"]
 animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6ds6j"]
+animation = &"stun"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_62vhj"]
 advance_mode = 2
@@ -99,6 +103,14 @@ advance_condition = &"jump"
 advance_mode = 2
 advance_condition = &"idle"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o0ohb"]
+advance_mode = 2
+advance_condition = &"stun"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6lssr"]
+advance_mode = 2
+advance_condition = &"idle"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rr6b1"]
 states/attackGround/node = SubResource("AnimationNodeAnimation_q1n3m")
 states/attackGround/position = Vector2(270, 2)
@@ -112,8 +124,10 @@ states/jump/node = SubResource("AnimationNodeAnimation_8v5fv")
 states/jump/position = Vector2(427, 181)
 states/run/node = SubResource("AnimationNodeAnimation_5uj28")
 states/run/position = Vector2(507, 100)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_62vhj"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_8v5fv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_lwg58"), "idle", "attackWindup", SubResource("AnimationNodeStateMachineTransition_rki88"), "attackWindup", "idle", SubResource("AnimationNodeStateMachineTransition_8rbrx"), "attackWindup", "run", SubResource("AnimationNodeStateMachineTransition_pj07j"), "run", "attackWindup", SubResource("AnimationNodeStateMachineTransition_6ds6j"), "attackWindup", "attackGround", SubResource("AnimationNodeStateMachineTransition_sjha4"), "attackGround", "idle", SubResource("AnimationNodeStateMachineTransition_2u007"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_4fb35"), "run", "death", SubResource("AnimationNodeStateMachineTransition_obmw4"), "attackGround", "death", SubResource("AnimationNodeStateMachineTransition_iuw0a"), "attackWindup", "death", SubResource("AnimationNodeStateMachineTransition_aq7pf"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_5kmyc"), "run", "jump", SubResource("AnimationNodeStateMachineTransition_1mxb0"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_uujr1")]
-graph_offset = Vector2(-246, -32)
+states/stun/node = SubResource("AnimationNodeAnimation_6ds6j")
+states/stun/position = Vector2(138, 36)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_62vhj"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_8v5fv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_lwg58"), "idle", "attackWindup", SubResource("AnimationNodeStateMachineTransition_rki88"), "attackWindup", "idle", SubResource("AnimationNodeStateMachineTransition_8rbrx"), "attackWindup", "run", SubResource("AnimationNodeStateMachineTransition_pj07j"), "run", "attackWindup", SubResource("AnimationNodeStateMachineTransition_6ds6j"), "attackWindup", "attackGround", SubResource("AnimationNodeStateMachineTransition_sjha4"), "attackGround", "idle", SubResource("AnimationNodeStateMachineTransition_2u007"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_4fb35"), "run", "death", SubResource("AnimationNodeStateMachineTransition_obmw4"), "attackGround", "death", SubResource("AnimationNodeStateMachineTransition_iuw0a"), "attackWindup", "death", SubResource("AnimationNodeStateMachineTransition_aq7pf"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_5kmyc"), "run", "jump", SubResource("AnimationNodeStateMachineTransition_1mxb0"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_uujr1"), "attackGround", "stun", SubResource("AnimationNodeStateMachineTransition_o0ohb"), "stun", "idle", SubResource("AnimationNodeStateMachineTransition_6lssr")]
+graph_offset = Vector2(-228, -21)
 
 [sub_resource type="Animation" id="Animation_uilrx"]
 length = 0.001
@@ -401,6 +415,47 @@ tracks/2/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
+[sub_resource type="Animation" id="Animation_8rbrx"]
+resource_name = "stun"
+length = 0.6668
+step = 0.1667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_qrb03")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 1, 1, 0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rr6b1"]
 _data = {
 &"RESET": SubResource("Animation_uilrx"),
@@ -409,7 +464,8 @@ _data = {
 &"death": SubResource("Animation_l7qge"),
 &"idle": SubResource("Animation_q4kxc"),
 &"jump": SubResource("Animation_62vhj"),
-&"run": SubResource("Animation_5uj28")
+&"run": SubResource("Animation_5uj28"),
+&"stun": SubResource("Animation_8rbrx")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5uj28"]
@@ -437,6 +493,7 @@ parameters/conditions/dead = false
 parameters/conditions/idle = false
 parameters/conditions/jump = false
 parameters/conditions/run = false
+parameters/conditions/stun = false
 parameters/conditions/windup = false
 
 [node name="AnimationPlayer" parent="." index="3"]
@@ -491,10 +548,13 @@ patrolDuration = 4.0
 [node name="Chase" type="Node" parent="StateMachineEnemy" index="2"]
 script = ExtResource("11_rki88")
 
-[node name="AttackWindup" type="Node" parent="StateMachineEnemy" index="3"]
+[node name="Stun" type="Node" parent="StateMachineEnemy" index="3"]
+script = ExtResource("13_pj07j")
+
+[node name="AttackWindup" type="Node" parent="StateMachineEnemy" index="4"]
 script = ExtResource("11_lwg58")
 
-[node name="Attack" type="Node" parent="StateMachineEnemy" index="4"]
+[node name="Attack" type="Node" parent="StateMachineEnemy" index="5"]
 script = ExtResource("12_rki88")
 
 [node name="EnemyHud" parent="." index="11"]

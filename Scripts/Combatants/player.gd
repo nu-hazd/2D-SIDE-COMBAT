@@ -4,11 +4,13 @@ extends Combatant
 @onready var state_machine: StateMachine = $StateMachine
 @onready var sprite_2d: Sprite2D = $Sprite2D
 var gravity : float = 900.0
+var jumpPower : int = -300
 var jumpBuffer : float = 0.0
 var coyoteTime : float = 0.0
 var isOnJumpableWall : bool = false
 var wallPositionX : float 
 func _ready() -> void:
+	
 	super.ready()
 	state_machine.ready()
 	$CanvasLayer/PlayerHud.visible = true
@@ -30,8 +32,6 @@ func _process(delta: float) -> void:
 		velocity.y += gravity*delta
 	if Input.is_action_just_pressed("jump"):
 		jumpBuffer = 0.1
-	if Input.is_action_just_pressed("debug"):
-		print($playerAttack.combatantsInsideAttack.size())
 	move_and_slide()
 
 func updateHud():

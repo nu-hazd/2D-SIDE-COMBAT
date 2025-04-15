@@ -9,7 +9,7 @@ extends BaseState
 
 @export_range(0.0, 1.0) var friction = 0.1
 @export_range(0.0 , 1.0) var acceleration = 0.25
-var jumpPower : int = -300
+
 
 func onEnter() -> void:
 	nextState = null
@@ -22,8 +22,11 @@ func process(_delta : float) -> void:
 		if direction != 0:
 			playerReference.velocity.x = lerp(playerReference.velocity.x, direction * playerReference.maxSpeed, acceleration)
 		else:
+			playerReference.currentPoise = max(0,playerReference.currentPoise-_delta*2)
+
 			playerReference.velocity.x = lerp(playerReference.velocity.x, 0.0, friction)
 		if playerReference.jumpBuffer > 0:
+
 			playerReference.velocity.y += jumpPower 
 			nextState = air
 		elif Input.is_action_just_pressed("light_attack"):
