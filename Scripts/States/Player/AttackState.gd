@@ -8,7 +8,6 @@ extends BaseState
 
 func onEnter() -> void:
 	nextState = null
-	playerReference.consumeStamina(player_attack.staminaCost)
 	player_attack.attack()
 	animation_tree["parameters/conditions/attack"] = true
 func onExit() -> void:

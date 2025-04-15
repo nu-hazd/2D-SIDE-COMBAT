@@ -8,7 +8,6 @@ extends BaseStateEnemy
 
 func onEnter() -> void:
 	nextState = null
-	enemyReference.consumeStamina(ground_attack.staminaCost)
 	ground_attack.attack()
 	animation_tree["parameters/conditions/attackGround"] = true
 func onExit() -> void:
