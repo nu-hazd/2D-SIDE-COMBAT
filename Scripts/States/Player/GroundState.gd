@@ -23,10 +23,8 @@ func process(_delta : float) -> void:
 			playerReference.velocity.x = lerp(playerReference.velocity.x, direction * playerReference.maxSpeed, acceleration)
 		else:
 			playerReference.currentPoise = max(0,playerReference.currentPoise-_delta*2)
-
 			playerReference.velocity.x = lerp(playerReference.velocity.x, 0.0, friction)
 		if playerReference.jumpBuffer > 0:
-
 			playerReference.velocity.y += playerReference.jumpPower 
 			nextState = air
 		elif Input.is_action_just_pressed("light_attack"):

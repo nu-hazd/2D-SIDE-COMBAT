@@ -3,40 +3,46 @@ extends Combatant
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var sprite_2d: Sprite2D = $Sprite2D
-var gravity : float = 900.0
-var jumpPower : int = -300
-var jumpBuffer : float = 0.0
-var coyoteTime : float = 0.0
-var isOnJumpableWall : bool = false
-var wallPositionX : float 
-func _ready() -> void:
-	
-	super.ready()
-	state_machine.ready()
-	$CanvasLayer/PlayerHud.visible = true
-	sprite_2d.material.set("shader_parameter/tint", Color(10,10,10))
+signal dead
+# Player movement variables
+var gravity : float = 900.0 # How fast the player falls. 
+var jumpPower : int = -300 # How strong is the player's jump
+var jumpBuffer : float = 0.0 # Allows for players to buffer a jump input before hitting the floor
+var coyoteTime : float = 0.0 # Allows for players to jump a few frames into being in the air
 
+var isOnJumpableWall : bool = false # Variable used for wall jumping logic
+var wallPositionX : float  # Variable used for handling animation sprite flipping
+
+# This function runs everytime the player enters the tree
+func _ready() -> void:
+	super.ready() # Combatant ready(), initializes stats.
+	state_machine.ready() # Readys the state machine
+	$CanvasLayer/PlayerHud.visible = true 
+
+# Runs every frame
 func _process(delta: float) -> void:
-	super.process(delta)
-	coyoteTime -= delta
-	jumpBuffer -= delta
-	$state.text =state_machine.currentState.name
-	$fram.text = str(iFrames)
-	state_machine.process(delta)
-	updateHud()
+	super.process(delta) # Combatant process. Handles iFrames
+	
+	coyoteTime = max(0, coyoteTime - delta)
+	jumpBuffer  = max(0, jumpBuffer - delta)
+	
+	state_machine.process(delta) # Delegate logic to the current state
 	if state_machine.currentState is not WallClingState:
 		handle_display(0)
-	if (Input.is_action_just_pressed("down")):
-		position.y += 1
 	if not is_on_floor():
 		velocity.y += gravity*delta
+	input()
+	updateHud()
+	debug()
+	move_and_slide()
+func input() -> void:
+	if (Input.is_action_just_pressed("down")):
+		position.y += 1 # One way collision
 	if Input.is_action_just_pressed("jump"):
 		jumpBuffer = 0.1
-	move_and_slide()
+
 
 func updateHud():
-	#if currentPoise <= 0:
-		#$CanvasLayer/PlayerHud/POISE.visible = false
 	$CanvasLayer/PlayerHud/HP/hpBar.value = currentHealth / maxHealth * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarLeft.value = currentPoise / maxPoise * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarRight.value = currentPoise / maxPoise * 100
@@ -64,6 +70,11 @@ func clingToWall(wallPosX : float):
 	self.wallPositionX = wallPosX
 	isOnJumpableWall = true
 
+@onready var death: DeathState = $StateMachine/death
+func die() -> void:
+	state_machine.currentState= death
+	dead.emit()
 
-func die():
-	print("ded")
+func debug() -> void:
+	$state.text =state_machine.currentState.name
+	$fram.text = str(iFrames)

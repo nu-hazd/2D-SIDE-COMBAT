@@ -20,6 +20,5 @@ func process(delta: float) -> void:
 		currentState.onExit()
 		currentState = currentState.nextState
 		currentState.onEnter()
-		
 	currentState.process(delta)
 	

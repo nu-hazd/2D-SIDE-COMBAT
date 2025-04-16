@@ -1,22 +1,25 @@
 class_name PhysicalAttack
 extends Area2D
 
+# Enumerator representing who the attacks will hit
 enum TARGET {
 	ENEMY,
 	PLAYER,
 	BOTH
 }
-@onready var active_duration: Timer = $activeDuration
-@export var baseDamage : float = 10.0
-@export_range(0.0,1.0) var poiseDamage : float = 0.1
-@export var activeDurationSeconds : float = 1.0
-@export var userReference : Combatant
-@export var target : TARGET
-var active : bool = false
-var combatantsInsideAttack : Array[Combatant]
-var interactedCombatants : Array[Combatant] 
+
+@onready var active_duration: Timer = $activeDuration # Timer the handlers active frames
+@export var baseDamage : float = 10.0 # How much damage the attack does without any multiplier
+@export_range(0.0,1.0) var poiseDamage : float = 0.1 # Poise damage is calculated as a percent of the base damage
+@export var activeDurationSeconds : float = 1.0 # How long the timer (active frame)  will last
+@export var userReference : Combatant # Who will use the attack
+@export var target : TARGET # What type of combatant the attack will hit
+var active : bool = false # If the attack is active
+var combatantsInsideAttack : Array[Combatant] # COmbatants inside of the hitbox
+var interactedCombatants : Array[Combatant] # Combatants that have already taken damage, blocked or parried
 	
 func _ready() -> void:
+	# Depending on target, assign collision layers
 	match target:
 		TARGET.ENEMY:
 			set_collision_mask_value(6, true)
@@ -31,10 +34,10 @@ func _process(_delta: float) -> void:
 			if !interactedCombatants.has(combatant):
 				if combatant.isParrying():
 					combatant.shader_handler.play("parry")
-					userReference.currentPoise += baseDamage*poiseDamage
+					userReference.poiseDamage(baseDamage*poiseDamage)
 				elif combatant.isBlocking():
 					combatant.shader_handler.play("block")
-					combatant.currentPoise += baseDamage*poiseDamage
+					combatant.poiseDamage(baseDamage*poiseDamage)
 				elif !combatant.isInvincible():
 					var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
 					combatant.damage(damageToDo)
@@ -52,5 +55,6 @@ func _on_body_exited(combatant: Combatant) -> void:
 func isActive() -> bool:
 	return active
 func _on_active_duration_timeout() -> void:
+	# Reset the array so we can hit combatants array
 	interactedCombatants.clear()
 	active = false

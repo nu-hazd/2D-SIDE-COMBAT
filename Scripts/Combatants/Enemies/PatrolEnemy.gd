@@ -8,6 +8,7 @@ extends Enemy
 @onready var vision: RayCast2D = $vision
 @onready var ground_checker: RayCast2D = $groundChecker
 
+
 var initialPositionX : float
 var playerReference : Player
 
@@ -23,7 +24,7 @@ func _process(delta: float) -> void:
 	if !is_on_floor():
 		velocity.y += get_gravity().y*delta
 	iFrames = max(0,iFrames-delta)
-	$hp.text = str(currentPoise)
+	$hp.text = state_machine_enemy.currentState.name
 	move_and_slide()
 
 func seesPlayer() -> bool:
@@ -32,12 +33,6 @@ func playerInRange() -> bool:
 	if playerReference:
 		return true
 	return false
-func _on_attack_player_range_body_entered(body: Node2D) -> void:
-	if body is Player:
-		playerReference = body
-func _on_attack_player_range_body_exited(body: Node2D) -> void:
-	if body is Player:
-		playerReference = null
 func handle_display() -> void:
 	if velocity.x < 0:
 		sprite_2d.flip_h = true
@@ -56,7 +51,16 @@ func facePlayer() -> void:
 		velocity.x = 0.001
 	handle_display()
 	velocity.x = 0
-func isParrying() -> bool:
-	return false
+	
+@onready var death: PatrolEnemyDeathState = $StateMachineEnemy/Death
 func die():
+	state_machine_enemy.currentState.nextState = death
+	queue_free_timer.start()
+func _on_attack_player_range_body_entered(body: Node2D) -> void:
+	if body is Player:
+		playerReference = body
+func _on_attack_player_range_body_exited(body: Node2D) -> void:
+	if body is Player:
+		playerReference = null
+func _on_queue_free_timer_timeout() -> void:
 	queue_free()

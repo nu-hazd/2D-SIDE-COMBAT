@@ -28,22 +28,25 @@ func ready():
 	self.currentPoise = 0
 	self.maxSpeed = baseStats.maxSpeed
 	self.iFramesDuration = baseStats.iFrameDuration
-func process(delta):
-	if iFrames > 0:
-		iFrames -= delta
-func damage(dmg : float):
-	self.currentHealth -= dmg
+	
+func process(delta) -> void:
+	iFrames = max(0, iFrames - delta)
+
+func damage(dmg : float) -> void:
+	self.currentHealth = max(0, currentHealth - dmg)
 	iFrames = iFramesDuration
 	shader_handler.play("damage")
 	if currentHealth <= 0:
 		self.die()
+func poiseDamage(poiseDmg : float) -> void:
+	self.currentPoise = min(maxPoise, currentPoise+poiseDmg)
 func heal(healAmount : float):
-	self.currentHealth += healAmount
+	self.currentHealth = min(maxHealth, currentHealth + healAmount)
 func isInvincible() -> bool:
 	return iFrames > 0
+func isParrying() -> bool: # Abstract
+	return false
+func isBlocking() -> bool: # Abstract
+	return false
 func die():
 	pass
-func isParrying() -> bool:
-	return false
-func isBlocking() -> bool:
-	return false

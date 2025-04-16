@@ -18,7 +18,6 @@ func onExit() -> void:
 	animation_tree["parameters/conditions/stun"] = false
 func process(_delta : float) -> void:
 	stunDuration -= _delta
-	playerReference.grantStamina(20*_delta)
 	playerReference.currentPoise = max(0, playerReference.currentPoise-10*_delta)
 	if stunDuration <= 0:
 		if playerReference.jumpBuffer > 0:

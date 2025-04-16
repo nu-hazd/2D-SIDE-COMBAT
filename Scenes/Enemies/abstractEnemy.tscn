@@ -472,3 +472,7 @@ offset_bottom = 43.0774
 theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvlhy")
 show_percentage = false
+
+[node name="QueueFreeTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true

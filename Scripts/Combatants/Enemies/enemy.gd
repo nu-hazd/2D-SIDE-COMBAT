@@ -2,6 +2,7 @@ class_name Enemy
 extends Combatant
 
 @onready var state_machine_enemy: StateMachineEnemy = $StateMachineEnemy
+@onready var queue_free_timer: Timer = $QueueFreeTimer
 
 func _ready() -> void:
 	super.ready()

@@ -26,7 +26,7 @@ func process(_delta : float) -> void:
 			direction = !direction
 		elif abs(enemyReference.initialPositionX - enemyReference.global_position.x) > enemyReference.patrolRadius:
 			direction = enemyReference.initialPositionX > enemyReference.global_position.x
-		if direction:
+		if direction: # 
 			enemyReference.velocity.x = enemyReference.maxSpeed * _delta
 		else:
 			enemyReference.velocity.x = -enemyReference.maxSpeed * _delta
