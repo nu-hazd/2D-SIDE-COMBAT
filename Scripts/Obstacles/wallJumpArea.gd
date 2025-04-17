@@ -1,3 +1,4 @@
+## Simple Area2D extension that switches a boolean inside of Player
 class_name WallJumpArea
 extends Area2D
 

@@ -1,7 +1,9 @@
+## Represents a STATE in which the player is attacking
 class_name AttackState
-extends BaseState
+extends BaseStatePlayer
 
-@onready var air: AirState =$"../air"
+# Reference to all possible states (excluding STUN and DEATH) to which ATTACK can travel to
+@onready var air: AirState = $"../air" 
 @onready var ground: GroundState = $"../ground"
 @onready var player_attack: PhysicalAttack = $"../../playerAttack"
 

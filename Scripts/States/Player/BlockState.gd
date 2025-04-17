@@ -1,21 +1,23 @@
-class_name BlockState
-extends BaseState
+## Represents a STATE in which the player is attacking
 
+class_name BlockState
+extends BaseStatePlayer
+
+# Reference to all possible states (excluding STUN and DEATH) to which ATTACK can travel to
 @onready var air: AirState =$"../air"
 @onready var ground: GroundState = $"../ground"
 @onready var stun: StunState = $"../stun"
-
-
-@onready var parryWindow = 0.3
+var parryWindowTimer : float ## How long, in seconds, the block counts as a parry.
 
 func onEnter() -> void:
 	nextState = null
-	parryWindow = 0.3
+	parryWindowTimer = playerReference.parryWindow
 	animation_tree["parameters/conditions/block"] = true
 func onExit() -> void:
 	animation_tree["parameters/conditions/block"] = false
-func process(_delta : float) -> void:
-	parryWindow -= _delta
+func process(delta : float) -> void:
+	
+	parryWindowTimer = max(0, parryWindowTimer - delta)
 
 	if playerReference.currentPoise >= playerReference.maxPoise:
 		nextState = stun

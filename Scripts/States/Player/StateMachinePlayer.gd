@@ -1,10 +1,10 @@
-class_name StateMachine
+class_name StateMachinePlayer
 extends Node
 
-@export var initialState : BaseState
+@export var initialState : BaseStatePlayer
 @onready var animation_tree: AnimationTree = $"../AnimationTree"
 
-var currentState : BaseState
+var currentState : BaseStatePlayer
 
 # Called when the node enters the scene tree for the first time.
 func ready() -> void:

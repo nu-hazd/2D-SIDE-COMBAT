@@ -1,5 +1,5 @@
 class_name StunState
-extends BaseState
+extends BaseStatePlayer
 
 @onready var air: AirState =$"../air"
 @onready var dash: DashState = $"../dash"

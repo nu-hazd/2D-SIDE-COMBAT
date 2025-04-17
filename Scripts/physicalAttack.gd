@@ -1,22 +1,23 @@
+## An area that attemps to deal damage to the TARGET combatant. Handles block and parry logic.
 class_name PhysicalAttack
 extends Area2D
 
-# Enumerator representing who the attacks will hit
+# Enumerator representing who the attack will hit
 enum TARGET {
 	ENEMY,
 	PLAYER,
 	BOTH
 }
 
-@onready var active_duration: Timer = $activeDuration # Timer the handlers active frames
-@export var baseDamage : float = 10.0 # How much damage the attack does without any multiplier
-@export_range(0.0,1.0) var poiseDamage : float = 0.1 # Poise damage is calculated as a percent of the base damage
-@export var activeDurationSeconds : float = 1.0 # How long the timer (active frame)  will last
-@export var userReference : Combatant # Who will use the attack
-@export var target : TARGET # What type of combatant the attack will hit
-var active : bool = false # If the attack is active
-var combatantsInsideAttack : Array[Combatant] # COmbatants inside of the hitbox
-var interactedCombatants : Array[Combatant] # Combatants that have already taken damage, blocked or parried
+@onready var active_duration: Timer = $activeDuration ## Timer the handlers active frames
+@export var baseDamage : float = 10.0 ## How much damage the attack does without any multiplier
+@export_range(0.0,1.0) var poiseDamage : float = 0.1 ## Poise damage is calculated as a percent of the base damage
+@export var activeDurationSeconds : float = 1.0 ## How long the timer (active frame)  will last
+@export var userReference : Combatant ## Who will use the attack
+@export var target : TARGET ## What type of combatant the attack will hit
+var active : bool = false ## If the attack is active
+var combatantsInsideAttack : Array[Combatant] ## Combatants inside of the hitbox
+var interactedCombatants : Array[Combatant] ## Combatants that have already taken damage, blocked or parried
 	
 func _ready() -> void:
 	# Depending on target, assign collision layers

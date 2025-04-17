@@ -1,24 +1,26 @@
+## User player class
 class_name Player
 extends Combatant
 
-@onready var state_machine: StateMachine = $StateMachine
+@onready var state_machine: StateMachinePlayer = $StateMachine
 @onready var sprite_2d: Sprite2D = $Sprite2D
 signal dead
 # Player movement variables
-var gravity : float = 900.0 # How fast the player falls. 
-var jumpPower : int = -300 # How strong is the player's jump
-var jumpBuffer : float = 0.0 # Allows for players to buffer a jump input before hitting the floor
-var coyoteTime : float = 0.0 # Allows for players to jump a few frames into being in the air
-
-var isOnJumpableWall : bool = false # Variable used for wall jumping logic
-var wallPositionX : float  # Variable used for handling animation sprite flipping
+var gravity : float = 900.0 ## How fast the player falls
+var jumpPower : int = -300 ## How strong the player's jump is
+var jumpBuffer : float = 0.0 ## Allows for players to buffer a jump input before hitting the floor
+var coyoteTime : float = 0.0 ## Allows for players to jump a few frames into being in the air
+var dashDuration : float = 0.35 ## How long the dash lasts in seconds. Also controls how many iFrames dash grants.
+var dashSpeed : float = 250.0 ## How fast the player moves while dashing
+var parryWindow : float = 0.15 ## How long, in seconds, the player's block counts as a parry
+var isOnJumpableWall : bool = false ## Variable used for wall jumping logic. Altered by WallJumpArea.
+var wallPositionX : float  ## Variable used for handling animation sprite flipping
 
 # This function runs everytime the player enters the tree
 func _ready() -> void:
 	super.ready() # Combatant ready(), initializes stats.
 	state_machine.ready() # Readys the state machine
 	$CanvasLayer/PlayerHud.visible = true 
-
 # Runs every frame
 func _process(delta: float) -> void:
 	super.process(delta) # Combatant process. Handles iFrames
@@ -42,18 +44,19 @@ func input() -> void:
 		jumpBuffer = 0.1
 
 
-func updateHud():
+func updateHud() -> void: ## Updates the player's health bar, poise bar and health number
 	$CanvasLayer/PlayerHud/HP/hpBar.value = currentHealth / maxHealth * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarLeft.value = currentPoise / maxPoise * 100
 	$CanvasLayer/PlayerHud/POISE/poisebarRight.value = currentPoise / maxPoise * 100
 	$CanvasLayer/PlayerHud/HP/num.text = str(int(currentHealth)) + "/" + str(int(maxHealth))
 
 
-func isBlocking() -> bool:
+func isBlocking() -> bool: 
 	return state_machine.currentState is BlockState 
 func isParrying() -> bool:
-	return state_machine.currentState is BlockState and $StateMachine/block.parryWindow > 0
+	return state_machine.currentState is BlockState and $StateMachine/block.parryWindowTimer > 0
 
+## Flips the sprite and the attack hitbox based on velocity or a direction (-1,1)
 func handle_display(dir : int) -> void:
 	if state_machine.currentState is not WallClingState:
 		if velocity.x < 0:
@@ -66,15 +69,16 @@ func handle_display(dir : int) -> void:
 		sprite_2d.scale.x = dir
 		$playerAttack.scale.x = dir
 
+## Switches isOnJumpableWall to true and updates its position reference
 func clingToWall(wallPosX : float):
 	self.wallPositionX = wallPosX
 	isOnJumpableWall = true
 
 @onready var death: DeathState = $StateMachine/death
-func die() -> void:
-	state_machine.currentState= death
+func die() -> void: ## unimplemented signal
+	state_machine.currentState.nextState = death
 	dead.emit()
 
-func debug() -> void:
+func debug() -> void: ## Update degub label nodes
 	$state.text =state_machine.currentState.name
 	$fram.text = str(iFrames)

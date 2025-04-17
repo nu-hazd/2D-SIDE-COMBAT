@@ -1,29 +1,30 @@
+## An enemy that moves sideways and chases the player whenever he sees them
 class_name PatrolEnemy
 extends Enemy
 
-@export var patrolRadius : int = 512
+@export var patrolRadius : int = 512 ## How far the enemy can wander 
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sprite_2d: Sprite2D = $Sprite2D ## Reference to the sprite
 
-@onready var vision: RayCast2D = $vision
-@onready var ground_checker: RayCast2D = $groundChecker
+@onready var vision: RayCast2D = $vision ## Collides with the player
+@onready var ground_checker: RayCast2D = $groundChecker ## Checks if there is ground in front if the enemy
 
 
-var initialPositionX : float
-var playerReference : Player
+var initialPositionX : float ## Serves an an anchor. An enemy will only patrol up to this position + patrolRadius
+var playerReference : Player ## A reference to the player if they are within attack range
 
+# Initializes the patrol enemy
 func _ready():
 	super._ready()
 	initialPositionX = global_position.x
 	
-	
+# Runs every frame
 func _process(delta: float) -> void:
-	
 	super._process(delta)
 	handle_display()
+	# Add gravity
 	if !is_on_floor():
 		velocity.y += get_gravity().y*delta
-	iFrames = max(0,iFrames-delta)
 	$hp.text = state_machine_enemy.currentState.name
 	move_and_slide()
 

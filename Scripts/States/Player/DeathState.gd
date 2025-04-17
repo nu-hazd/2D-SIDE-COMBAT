@@ -1,5 +1,5 @@
 class_name DeathState
-extends BaseState
+extends BaseStatePlayer
 
 
 func onEnter() -> void:

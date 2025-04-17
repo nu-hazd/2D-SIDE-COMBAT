@@ -1,5 +1,5 @@
 class_name WallClingState
-extends BaseState
+extends BaseStatePlayer
 
 @onready var air: AirState = $"../air"
 @onready var attack: AttackState = $"../attack"
