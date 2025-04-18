@@ -1404,6 +1404,13 @@ friction = 0.1
 acceleration = 0.013
 
 [node name="state" type="Label" parent="."]
+visible = false
+offset_left = -24.0
+offset_top = -48.0
+offset_right = 38.0
+offset_bottom = -25.0
+
+[node name="tagTimer" type="Label" parent="."]
 offset_left = -24.0
 offset_top = -48.0
 offset_right = 38.0

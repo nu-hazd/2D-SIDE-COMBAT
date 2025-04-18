@@ -1,3 +1,4 @@
+## Same thing as BaseStatePlayer, but for the enemies.
 class_name BaseStateEnemy
 extends Node
 

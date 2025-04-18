@@ -1,25 +1,25 @@
+## Represents a STATE in which the player is stunned. Stunned player may JUMP or DASH to exit
+## this state.
 class_name StunState
 extends BaseStatePlayer
 
+# Reference linked states
 @onready var air: AirState =$"../air"
 @onready var dash: DashState = $"../dash"
 
-
-
-@export var stunDuration = 1.0
-var stunTimer : float
+var stunTimer : float ## Handles the duration of the stun
 
 func onEnter() -> void:
 	nextState = null
-	stunDuration = stunDuration
+	stunTimer = playerReference.stunDuration
 	animation_tree["parameters/conditions/stun"] = true
 
 func onExit() -> void:
 	animation_tree["parameters/conditions/stun"] = false
-func process(_delta : float) -> void:
-	stunDuration -= _delta
-	playerReference.currentPoise = max(0, playerReference.currentPoise-10*_delta)
-	if stunDuration <= 0:
+func process(delta : float) -> void:
+	stunTimer = max(0,stunTimer - delta)
+	playerReference.poiseRecover(playerReference.poiseRegenerationRate*delta*5)
+	if stunTimer == 0:
 		if playerReference.jumpBuffer > 0:
 			playerReference.velocity.y += playerReference.jumpPower
 			nextState = air

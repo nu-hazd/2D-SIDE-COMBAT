@@ -1,3 +1,5 @@
+## Represents a STAT in which the player has died
+
 class_name DeathState
 extends BaseStatePlayer
 

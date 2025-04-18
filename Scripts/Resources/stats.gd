@@ -9,5 +9,7 @@ extends Resource
 @export var physicalDefense : float = 0.00
 @export var magicalDefense : float = 0.00 #unimplemented
 @export var maxPoise : float = 5.00
+@export var poiseRegenerationRate : float = 1.00
 @export var maxSpeed : float = 100.0
+@export var stunDuration : float = 1.5
 @export var iFrameDuration : float = 0.2

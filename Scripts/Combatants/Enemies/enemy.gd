@@ -1,9 +1,9 @@
-## Abstract suerclass that all enemies will inherit from
+## Abstract superclass that all enemies will inherit from
 class_name Enemy 
 extends Combatant
 
-@onready var state_machine_enemy: StateMachineEnemy = $StateMachineEnemy # Delegates logic to separate states
-@onready var queue_free_timer: Timer = $QueueFreeTimer # Controls how long an enemy takes to despawn after dying
+@onready var state_machine_enemy: StateMachineEnemy = $StateMachineEnemy ## Delegates logic to separate states
+@onready var queue_free_timer: Timer = $QueueFreeTimer ## Controls how long an enemy takes to despawn after dying
 
 # Initializes an enemy
 func _ready() -> void:

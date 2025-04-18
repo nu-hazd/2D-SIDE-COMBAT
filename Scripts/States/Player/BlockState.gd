@@ -1,4 +1,4 @@
-## Represents a STATE in which the player is attacking
+## Represents a STATE in which the player is blocking/parrying
 
 class_name BlockState
 extends BaseStatePlayer

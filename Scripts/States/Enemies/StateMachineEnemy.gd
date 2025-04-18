@@ -1,9 +1,10 @@
+## State machine but for the enemy. See StateMachinePlayer.gd. The only difference
+## is that this state machine relies on basic A.I. instead of user input
 class_name StateMachineEnemy
 extends Node
 
 @export var initialState : BaseStateEnemy
-@onready var animation_tree: AnimationTree = $"../AnimationTree"
-@onready var stun: PatrolEnemyStunState = $Stun
+@onready var stun: PatrolEnemyStunState = $Stun ## Bad implementation but it works
 
 var currentState : BaseStateEnemy
 

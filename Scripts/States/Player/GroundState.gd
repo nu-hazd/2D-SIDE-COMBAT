@@ -1,14 +1,18 @@
+## Represents a STATE in which the player is grounded. Handles movement using
+## lerp (linear interpolation) 
+
 class_name GroundState
 extends BaseStatePlayer
 
+# References to all possible states to which the player can travel to
 @onready var air: AirState = $"../air"
 @onready var attack: AttackState = $"../attack"
 @onready var block: BlockState = $"../block"
 @onready var dash: DashState = $"../dash"
 
 
-@export_range(0.0, 1.0) var friction = 0.1
-@export_range(0.0 , 1.0) var acceleration = 0.25
+@export_range(0.0, 1.0) var friction = 0.1 ## How fast the player decelerates 
+@export_range(0.0 , 1.0) var acceleration = 0.25 ## How fast the player accelerates
 
 
 func onEnter() -> void:
@@ -16,13 +20,12 @@ func onEnter() -> void:
 	animation_tree["parameters/conditions/ground"] = true
 func onExit() -> void:
 	animation_tree["parameters/conditions/ground"] = false
-func process(_delta : float) -> void:
+func process(delta : float) -> void:
 	if playerReference.is_on_floor():
-		var direction : float = Input.get_axis("left","right")
+		var direction : float = Input.get_axis("left","right") # Which was the player is inputing. -1 : left, 0 : no input, 1 : right.
 		if direction != 0:
 			playerReference.velocity.x = lerp(playerReference.velocity.x, direction * playerReference.maxSpeed, acceleration)
 		else:
-			playerReference.currentPoise = max(0,playerReference.currentPoise-_delta*2)
 			playerReference.velocity.x = lerp(playerReference.velocity.x, 0.0, friction)
 		if playerReference.jumpBuffer > 0:
 			playerReference.velocity.y += playerReference.jumpPower 

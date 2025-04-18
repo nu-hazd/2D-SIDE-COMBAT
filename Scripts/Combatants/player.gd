@@ -24,7 +24,7 @@ func _ready() -> void:
 # Runs every frame
 func _process(delta: float) -> void:
 	super.process(delta) # Combatant process. Handles iFrames
-	
+
 	coyoteTime = max(0, coyoteTime - delta)
 	jumpBuffer  = max(0, jumpBuffer - delta)
 	
@@ -51,10 +51,6 @@ func updateHud() -> void: ## Updates the player's health bar, poise bar and heal
 	$CanvasLayer/PlayerHud/HP/num.text = str(int(currentHealth)) + "/" + str(int(maxHealth))
 
 
-func isBlocking() -> bool: 
-	return state_machine.currentState is BlockState 
-func isParrying() -> bool:
-	return state_machine.currentState is BlockState and $StateMachine/block.parryWindowTimer > 0
 
 ## Flips the sprite and the attack hitbox based on velocity or a direction (-1,1)
 func handle_display(dir : int) -> void:
@@ -74,11 +70,17 @@ func clingToWall(wallPosX : float):
 	self.wallPositionX = wallPosX
 	isOnJumpableWall = true
 
+# Implement abstarct methods
 @onready var death: DeathState = $StateMachine/death
 func die() -> void: ## unimplemented signal
 	state_machine.currentState.nextState = death
 	dead.emit()
+func isBlocking() -> bool: 
+	return state_machine.currentState is BlockState 
+func isParrying() -> bool:
+	return state_machine.currentState is BlockState and $StateMachine/block.parryWindowTimer > 0
 
 func debug() -> void: ## Update degub label nodes
 	$state.text =state_machine.currentState.name
 	$fram.text = str(iFrames)
+	$tagTimer.text = str(combatTagTimer)
