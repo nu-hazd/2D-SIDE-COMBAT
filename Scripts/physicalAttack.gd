@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 				elif !combatant.isInvincible():
 					var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
 					combatant.damage(damageToDo)
+				userReference.combatTagTimer = 2.50
 				combatant.combatTagTimer = 2.50
 				interactedCombatants.push_back(combatant)
 func attack() -> void:
