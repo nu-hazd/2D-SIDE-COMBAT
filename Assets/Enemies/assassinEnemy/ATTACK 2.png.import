@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvd8byrvevfr6"
-path="res://.godot/imported/Trees.png-18ce29a55c57f6671577d1b1915af04a.ctex"
+uid="uid://bdu6jko2hek0v"
+path="res://.godot/imported/ATTACK 2.png-b8c9032c1a6cd29f8674a2c5159fcfb1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Backgrounds/Autumn Forest 2D Pixel Art/Trees/Trees.png"
-dest_files=["res://.godot/imported/Trees.png-18ce29a55c57f6671577d1b1915af04a.ctex"]
+source_file="res://Assets/Enemies/assassinEnemy/ATTACK 2.png"
+dest_files=["res://.godot/imported/ATTACK 2.png-b8c9032c1a6cd29f8674a2c5159fcfb1.ctex"]
 
 [params]
 

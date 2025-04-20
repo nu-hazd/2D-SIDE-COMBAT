@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://bx15gjn7p3a77"]
+[gd_scene load_steps=24 format=4 uid="uid://bx15gjn7p3a77"]
 
 [ext_resource type="Script" uid="uid://tuug7qaybiys" path="res://Scripts/Combatants/Enemies/enemy.gd" id="1_ibawn"]
 [ext_resource type="Script" uid="uid://daiqkaytpmly2" path="res://Scripts/States/Enemies/StateMachineEnemy.gd" id="2_yikii"]
@@ -347,6 +347,34 @@ font = SubResource("FontFile_bi64h")
 font_size = 15
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yikii"]
+bg_color = Color(0.678431, 0.454902, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jur6"]
+bg_color = Color(1, 0, 0.027451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_4c7xh"]
+font = SubResource("FontFile_bi64h")
+font_size = 15
+font_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhguh"]
 bg_color = Color(0.678431, 0.454902, 0, 0)
 border_width_top = 1
@@ -354,21 +382,6 @@ border_width_right = 1
 border_width_bottom = 1
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ibawn"]
-bg_color = Color(1, 0, 0.027451, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-
-[sub_resource type="LabelSettings" id="LabelSettings_4c7xh"]
-font = SubResource("FontFile_bi64h")
-font_size = 15
-font_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gvlhy"]
 bg_color = Color(0.8, 0.67451, 0.0431373, 1)
@@ -431,8 +444,8 @@ offset_left = 95.8983
 offset_top = 1.92311
 offset_right = 343.898
 offset_bottom = 13.9231
-theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ibawn")
+theme_override_styles/background = SubResource("StyleBoxFlat_yikii")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3jur6")
 value = 71.27
 show_percentage = false
 
@@ -472,6 +485,14 @@ offset_bottom = 43.0774
 theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvlhy")
 show_percentage = false
+
+[node name="heavyIndicator" type="ColorRect" parent="EnemyHud"]
+layout_mode = 0
+offset_left = 220.703
+offset_top = -41.0059
+offset_right = 231.703
+offset_bottom = -4.0059
+color = Color(1, 0, 0, 1)
 
 [node name="QueueFreeTimer" type="Timer" parent="."]
 wait_time = 2.0

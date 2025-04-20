@@ -11,7 +11,8 @@ enum TARGET {
 
 @onready var active_duration: Timer = $activeDuration ## Timer the handlers active frames
 @export var baseDamage : float = 10.0 ## How much damage the attack does without any multiplier
-@export_range(0.0,1.0) var poiseDamage : float = 0.1 ## Poise damage is calculated as a percent of the base damage
+@export var poiseDamage : float = 1.0 ## How much poise damage the attack will deal if blocked
+@export var unblockable : bool = false ## If the attack can be blocked
 @export var activeDurationSeconds : float = 1.0 ## How long the timer (active frame)  will last
 @export var userReference : Combatant ## Who will use the attack
 @export var target : TARGET ## What type of combatant the attack will hit
@@ -33,15 +34,23 @@ func _process(_delta: float) -> void:
 	if active:
 		for combatant in combatantsInsideAttack:
 			if !interactedCombatants.has(combatant):
-				if combatant.isParrying():
-					combatant.shader_handler.play("parry")
-					userReference.poiseDamage(baseDamage*poiseDamage)
-				elif combatant.isBlocking():
-					combatant.shader_handler.play("block")
-					combatant.poiseDamage(baseDamage*poiseDamage)
-				elif !combatant.isInvincible():
-					var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
-					combatant.damage(damageToDo)
+				if unblockable:
+					if combatant.isParrying():
+						combatant.shader_handler.play("parry")
+						userReference.poiseDamage(poiseDamage*2)
+					elif !combatant.isInvincible():
+						var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
+						combatant.damage(damageToDo)
+				else:
+					if combatant.isParrying():
+						combatant.shader_handler.play("parry")
+						userReference.poiseDamage(poiseDamage)
+					elif combatant.isBlocking():
+						combatant.shader_handler.play("block")
+						combatant.poiseDamage(baseDamage*poiseDamage)
+					elif !combatant.isInvincible():
+						var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
+						combatant.damage(damageToDo)
 				userReference.combatTagTimer = 2.50
 				combatant.combatTagTimer = 2.50
 				interactedCombatants.push_back(combatant)

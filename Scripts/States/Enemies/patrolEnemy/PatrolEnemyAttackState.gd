@@ -11,6 +11,7 @@ func onEnter() -> void:
 	ground_attack.attack()
 	animation_tree["parameters/conditions/attackGround"] = true
 func onExit() -> void:
+	ground_attack.active = false
 	animation_tree["parameters/conditions/attackGround"] = false
 func process(_delta : float) -> void:
 	if !ground_attack.isActive():

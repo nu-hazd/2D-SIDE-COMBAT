@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do4cfhtvubo83"
-path="res://.godot/imported/Preview.png-24bd19e11d70268ba0a5bc680de9a156.ctex"
+uid="uid://b0qcflc4ptuxu"
+path="res://.godot/imported/IDLE.png-19d08919399ee8671e52d742994ba76d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Autumn Forest 2D Pixel Art/Preview.png"
-dest_files=["res://.godot/imported/Preview.png-24bd19e11d70268ba0a5bc680de9a156.ctex"]
+source_file="res://Assets/Enemies/assassinEnemy/IDLE.png"
+dest_files=["res://.godot/imported/IDLE.png-19d08919399ee8671e52d742994ba76d.ctex"]
 
 [params]
 

@@ -13,6 +13,7 @@ func onEnter() -> void:
 	player_attack.attack()
 	animation_tree["parameters/conditions/attack"] = true
 func onExit() -> void:
+	player_attack.active = false
 	animation_tree["parameters/conditions/attack"] = false
 func process(_delta : float) -> void:
 	if !player_attack.isActive():
