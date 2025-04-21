@@ -1,7 +1,8 @@
-[gd_scene load_steps=24 format=4 uid="uid://bx15gjn7p3a77"]
+[gd_scene load_steps=25 format=4 uid="uid://bx15gjn7p3a77"]
 
 [ext_resource type="Script" uid="uid://tuug7qaybiys" path="res://Scripts/Combatants/Enemies/enemy.gd" id="1_ibawn"]
 [ext_resource type="Script" uid="uid://daiqkaytpmly2" path="res://Scripts/States/Enemies/StateMachineEnemy.gd" id="2_yikii"]
+[ext_resource type="Texture2D" uid="uid://uxyns1v3i63g" path="res://Assets/Legacy-Fantasy - High Forest 2.3/HUD/Base-01.png" id="3_3jur6"]
 
 [sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_yikii"]
 parameter_name = "tint"
@@ -486,14 +487,6 @@ theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvlhy")
 show_percentage = false
 
-[node name="heavyIndicator" type="ColorRect" parent="EnemyHud"]
-layout_mode = 0
-offset_left = 220.703
-offset_top = -41.0059
-offset_right = 231.703
-offset_bottom = -4.0059
-color = Color(1, 0, 0, 1)
-
 [node name="QueueFreeTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
@@ -501,3 +494,9 @@ one_shot = true
 [node name="state" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="heavyIndicator" type="Sprite2D" parent="."]
+position = Vector2(3, -39)
+texture = ExtResource("3_3jur6")
+region_enabled = true
+region_rect = Rect2(130, 240.5, 47, 48)

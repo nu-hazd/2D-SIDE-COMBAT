@@ -1,7 +1,7 @@
-class_name AssassinEnemyStunState
+class_name EnemyStunState
 extends BaseStateEnemy
 
-@onready var idle: AssassinEnemyIdleState = $"../Idle"
+@onready var idle: BaseStateEnemy = $"../Idle"
 
 
 var stunTimer : float

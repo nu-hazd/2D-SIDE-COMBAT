@@ -21,6 +21,6 @@ func updateHud():
 	$EnemyHud/HP/hpBar.value = currentHealth / maxHealth * 100
 	$EnemyHud/POISE/poisebarLeft.value = currentPoise / maxPoise * 100
 	$EnemyHud/POISE/poisebarRight.value = currentPoise / maxPoise * 100
-	$EnemyHud/heavyIndicator.visible = displayHeavyIndicator
+	$heavyIndicator.visible = displayHeavyIndicator
 func toggleHeavyIndicator():
 	displayHeavyIndicator = !displayHeavyIndicator

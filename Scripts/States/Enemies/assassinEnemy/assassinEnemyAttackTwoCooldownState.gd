@@ -22,13 +22,14 @@ func onExit() -> void:
 func process(delta : float) -> void:
 	recoveryTimer = max(0, recoveryTimer - delta)
 	if recoveryTimer == 0:
-		if enemyReference.playerInAttackRange:
-			if enemyReference.currentHealth / enemyReference.maxHealth <= 0.45:
-				nextState = attack_heavy_windup
-			else:
-				nextState = dash_back
-		else:
-			if randi_range(1,100) <= 30:
-				nextState = approach
-			else:
-				nextState = dash_back
+		nextState = attack_heavy_windup
+		#if enemyReference.playerInAttackRange:
+			#if enemyReference.currentHealth / enemyReference.maxHealth <= 0.45:
+				#nextState = attack_heavy_windup
+			#else:
+				#nextState = dash_back
+		#else:
+			#if randi_range(1,100) <= 30:
+				#nextState = approach
+			#else:
+				#nextState = dash_back

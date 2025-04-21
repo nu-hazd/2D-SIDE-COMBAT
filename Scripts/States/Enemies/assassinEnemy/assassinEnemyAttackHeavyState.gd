@@ -8,7 +8,7 @@ extends BaseStateEnemy
 func onEnter() -> void:
 	nextState = null
 	attack_heavy.attack()
-	animation_tree.set("parameters/attackHeavy/blend_position", -0.7) 
+	animation_tree.set("parameters/attackHeavy/blend_position", 0.0) 
 	animation_tree["parameters/conditions/attackHeavy"] = true
 func onExit() -> void:
 	attack_heavy.active = false
