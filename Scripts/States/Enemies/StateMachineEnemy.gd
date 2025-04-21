@@ -4,7 +4,7 @@ class_name StateMachineEnemy
 extends Node
 
 @export var initialState : BaseStateEnemy
-@onready var stun: PatrolEnemyStunState = $Stun ## Bad implementation but it works
+@onready var stun: AssassinEnemyStunState = $Stun ## Bad implementation but it works
 
 var currentState : BaseStateEnemy
 
@@ -18,8 +18,10 @@ func process(delta: float) -> void:
 	if currentState.enemyReference.currentPoise >=  currentState.enemyReference.maxPoise:
 		currentState.nextState = stun
 	if currentState.nextState:
+		print("exited: " + currentState.name)
 		currentState.onExit()
 		currentState = currentState.nextState
+		print("entered: " + currentState.name)
 		currentState.onEnter()
 	currentState.process(delta)
 	

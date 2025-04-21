@@ -497,3 +497,7 @@ color = Color(1, 0, 0, 1)
 [node name="QueueFreeTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[node name="state" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

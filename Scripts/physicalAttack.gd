@@ -10,12 +10,19 @@ enum TARGET {
 }
 
 @onready var active_duration: Timer = $activeDuration ## Timer the handlers active frames
-@export var baseDamage : float = 10.0 ## How much damage the attack does without any multiplier
-@export var poiseDamage : float = 1.0 ## How much poise damage the attack will deal if blocked
-@export var unblockable : bool = false ## If the attack can be blocked
-@export var activeDurationSeconds : float = 1.0 ## How long the timer (active frame)  will last
-@export var userReference : Combatant ## Who will use the attack
-@export var target : TARGET ## What type of combatant the attack will hit
+## How much damage the attack does without any multiplier
+@export var baseDamage : float = 10.0 
+## How much poise damage the attack will deal if blocked
+@export var poiseDamage : float = 1.0 
+ ## If the attack can be blocked
+@export var unblockable : bool = false
+## How long the timer (active frame)  will last
+@export var activeDurationSeconds : float = 1.0 
+## Who will use the attack
+@export var userReference : Combatant 
+## What type of combatant the attack will hit
+@export var target : TARGET 
+
 var active : bool = false ## If the attack is active
 var combatantsInsideAttack : Array[Combatant] ## Combatants inside of the hitbox
 var interactedCombatants : Array[Combatant] ## Combatants that have already taken damage, blocked or parried
@@ -47,7 +54,7 @@ func _process(_delta: float) -> void:
 						userReference.poiseDamage(poiseDamage)
 					elif combatant.isBlocking():
 						combatant.shader_handler.play("block")
-						combatant.poiseDamage(baseDamage*poiseDamage)
+						combatant.poiseDamage(poiseDamage)
 					elif !combatant.isInvincible():
 						var damageToDo = max(0,baseDamage * (1 + userReference.physicalAttack) - baseDamage * combatant.physicalDefense)
 						combatant.damage(damageToDo)

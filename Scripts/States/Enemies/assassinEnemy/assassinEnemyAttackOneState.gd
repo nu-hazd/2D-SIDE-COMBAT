@@ -2,11 +2,17 @@
 class_name AssassinEnemyAttackOneState
 extends BaseStateEnemy
 
+@onready var attack_one_cooldown: AssassinEnemyAttackOneCooldownState = $"../AttackOneCooldown"
+@onready var attack_one: PhysicalAttack = $"../../attackOne"
+
 func onEnter() -> void:
 	nextState = null
+	attack_one.attack()
 	animation_tree.set("parameters/attackLight/blend_position", -0.7) 
-	animation_tree["parameters/conditions/run"] = true
+	animation_tree["parameters/conditions/attackLight"] = true
 func onExit() -> void:
-	animation_tree["parameters/conditions/run"] = false
+	attack_one.active = false
+	animation_tree["parameters/conditions/attackLight"] = false
 func process(_delta : float) -> void:
-	pass
+	if !attack_one.active:
+		nextState = attack_one_cooldown

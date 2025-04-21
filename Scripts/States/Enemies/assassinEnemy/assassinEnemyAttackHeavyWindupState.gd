@@ -1,12 +1,25 @@
 ## A STATE in which the enemy is cooling down from a light attack
+# $"../../EnemyHud/heavyIndicator".visible = true
+
+## A STATE in which the enemy is winding a light attack
 class_name AssassinEnemyAttackHeavyWindupState
 extends BaseStateEnemy
 
+@onready var attack_heavy: AssassinEnemyAttackHeavyState = $"../AttackHeavy"
+
+@export var windupDuration : float = 0.2
+var windupTimer : float
+
+
 func onEnter() -> void:
 	nextState = null
-	animation_tree.set("parameters/attackLight/blend_position", -1.0) 
+	windupTimer = windupDuration
+	enemyReference.velocity.x = 0
+	animation_tree.set("parameters/attackHeavy/blend_position", -1) 
 	animation_tree["parameters/conditions/attackHeavy"] = true
 func onExit() -> void:
 	animation_tree["parameters/conditions/attackHeavy"] = false
-func process(_delta : float) -> void:
-	pass
+func process(delta : float) -> void:
+	windupTimer = max(0, windupTimer - delta)
+	if windupTimer == 0:
+		nextState = attack_heavy

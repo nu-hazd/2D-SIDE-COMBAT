@@ -1431,6 +1431,7 @@ material = SubResource("ShaderMaterial_83xs0")
 position = Vector2(0, -16)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+visible = false
 position = Vector2(14, -18)
 zoom = Vector2(5.49, 5.49)
 position_smoothing_enabled = true

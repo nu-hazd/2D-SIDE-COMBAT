@@ -46,7 +46,6 @@ func process(delta) -> void:
 	combatTagTimer = max(0, combatTagTimer - delta)
 	if combatTagTimer == 0:
 		poiseRecover(poiseRegenerationRate*delta)
-		print(self.name + "is recovering")
 # Combat handling and other methods
 func poiseDamage(poiseDmg : float) -> void: ## Adds poise to combatant's currentPoise
 	self.currentPoise = min(maxPoise, currentPoise+poiseDmg)

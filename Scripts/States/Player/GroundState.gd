@@ -20,7 +20,7 @@ func onEnter() -> void:
 	animation_tree["parameters/conditions/ground"] = true
 func onExit() -> void:
 	animation_tree["parameters/conditions/ground"] = false
-func process(delta : float) -> void:
+func process(_delta : float) -> void:
 	if playerReference.is_on_floor():
 		var direction : float = Input.get_axis("left","right") # Which was the player is inputing. -1 : left, 0 : no input, 1 : right.
 		if direction != 0:

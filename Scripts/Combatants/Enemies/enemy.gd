@@ -13,6 +13,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super.process(delta)
 	state_machine_enemy.process(delta)
+	$state.text = state_machine_enemy.currentState.name
 	updateHud()
 
 # Updates the enemy's current poise and health
