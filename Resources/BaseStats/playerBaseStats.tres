@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ekyxr")
-maxHealth = 100.0
+maxHealth = 500.0
 physicalAttack = 0.0
 magicalAttack = 0.0
 physicalDefense = 0.0
@@ -12,6 +12,6 @@ magicalDefense = 0.0
 maxPoise = 10.0
 poiseRegenerationRate = 1.0
 maxSpeed = 300.0
-stunDuration = 0.5
+stunDuration = 1.5
 iFrameDuration = 0.1
 metadata/_custom_type_script = "uid://b2tvwamk1dpk6"

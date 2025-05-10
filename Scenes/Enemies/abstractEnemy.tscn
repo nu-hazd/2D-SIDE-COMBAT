@@ -1,8 +1,7 @@
-[gd_scene load_steps=25 format=4 uid="uid://bx15gjn7p3a77"]
+[gd_scene load_steps=24 format=4 uid="uid://bx15gjn7p3a77"]
 
 [ext_resource type="Script" uid="uid://tuug7qaybiys" path="res://Scripts/Combatants/Enemies/enemy.gd" id="1_ibawn"]
 [ext_resource type="Script" uid="uid://daiqkaytpmly2" path="res://Scripts/States/Enemies/StateMachineEnemy.gd" id="2_yikii"]
-[ext_resource type="Texture2D" uid="uid://uxyns1v3i63g" path="res://Assets/Legacy-Fantasy - High Forest 2.3/HUD/Base-01.png" id="3_3jur6"]
 
 [sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_yikii"]
 parameter_name = "tint"
@@ -78,7 +77,7 @@ nodes/fragment/5/node = SubResource("VisualShaderNodeInput_e88cj")
 nodes/fragment/5/position = Vector2(240, 320)
 nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 2, 0, 4, 3, 4, 0, 0, 0, 5, 0, 4, 4, 5, 0, 4, 5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ibawn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jur6"]
 shader = SubResource("VisualShader_hhguh")
 shader_parameter/enabled = false
 shader_parameter/tint = Color(1, 1, 1, 1)
@@ -401,7 +400,7 @@ script = ExtResource("1_ibawn")
 metadata/_custom_type_script = "uid://b1b5k4iwfq3en"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_ibawn")
+material = SubResource("ShaderMaterial_3jur6")
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 anim_player = NodePath("../AnimationPlayer")
@@ -422,29 +421,28 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -101.0
-offset_top = -73.0
-offset_right = -101.0
-offset_bottom = -73.0
+offset_left = -2.0
+offset_top = -9.0
+offset_right = -2.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.444036, 0.463348)
+scale = Vector2(0.16755, 0.127335)
 
 [node name="HP" type="Label" parent="EnemyHud"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 18.0
-offset_right = 106.0
-offset_bottom = 41.0
-scale = Vector2(1.00106, 1.03998)
+offset_right = 1.0
+offset_bottom = 18.0
 label_settings = SubResource("LabelSettings_e88cj")
 
 [node name="hpBar" type="ProgressBar" parent="EnemyHud/HP"]
-layout_mode = 0
-offset_left = 95.8983
-offset_top = 1.92311
-offset_right = 343.898
-offset_bottom = 13.9231
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -84.0
+anchor_right = 164.0
+anchor_bottom = 0.5
+offset_right = -0.000305176
+offset_bottom = 2.99999
 theme_override_styles/background = SubResource("StyleBoxFlat_yikii")
 theme_override_styles/fill = SubResource("StyleBoxFlat_3jur6")
 value = 71.27
@@ -457,32 +455,41 @@ anchor_left = 0.504
 anchor_top = 0.937
 anchor_right = 0.504
 anchor_bottom = 0.937
-offset_left = 219.0
-offset_top = 26.0
-offset_right = 315.0
-offset_bottom = 49.0
+offset_left = 17.9051
+offset_right = 18.9051
+offset_bottom = 18.0
 grow_horizontal = 2
-scale = Vector2(0.210501, 0.462853)
+scale = Vector2(0.375393, 0.640394)
 label_settings = SubResource("LabelSettings_4c7xh")
 horizontal_alignment = 1
 
 [node name="poisebarLeft" type="ProgressBar" parent="EnemyHud/POISE"]
-layout_mode = 0
-offset_left = 47.9492
-offset_top = 43.2701
-offset_right = 447.949
-offset_bottom = 63.2701
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -352.051
+anchor_top = 1.848
+anchor_right = 47.949
+anchor_bottom = 2.404
+offset_left = 400.0
+offset_top = 10.0061
+offset_right = 400.0
+offset_bottom = 19.9981
 scale = Vector2(-1, -1)
 theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvlhy")
 show_percentage = false
 
 [node name="poisebarRight" type="ProgressBar" parent="EnemyHud/POISE"]
-layout_mode = 0
-offset_left = 47.9492
-offset_top = 23.0774
-offset_right = 447.949
-offset_bottom = 43.0774
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 51.93
+anchor_top = 1.282
+anchor_right = 447.949
+anchor_bottom = 2.393
+offset_left = -3.9808
+offset_top = 0.00139999
+offset_right = -3.05176e-05
+offset_bottom = 0.0033989
 theme_override_styles/background = SubResource("StyleBoxFlat_hhguh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvlhy")
 show_percentage = false
@@ -492,11 +499,6 @@ wait_time = 2.0
 one_shot = true
 
 [node name="state" type="Label" parent="."]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
-
-[node name="heavyIndicator" type="Sprite2D" parent="."]
-position = Vector2(3, -39)
-texture = ExtResource("3_3jur6")
-region_enabled = true
-region_rect = Rect2(130, 240.5, 47, 48)

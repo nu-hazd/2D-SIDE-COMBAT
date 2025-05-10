@@ -11,6 +11,7 @@ func onEnter() -> void:
 	animation_tree.set("parameters/air/blend_position", -1) 
 	animation_tree["parameters/conditions/air"] = true
 func onExit() -> void:
+	enemyReference.hasDashedBackRecently = 1.50
 	animation_tree["parameters/conditions/air"] = false
 func process(delta : float) -> void:
 	preventInstantSwitchTimer = max(0, preventInstantSwitchTimer-delta)

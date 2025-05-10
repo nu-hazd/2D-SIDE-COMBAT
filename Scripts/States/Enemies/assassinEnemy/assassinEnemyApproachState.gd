@@ -15,7 +15,7 @@ func onExit() -> void:
 func process(_delta : float) -> void:
 	if !enemyReference.playerReference:
 		nextState = idle
-	elif jump_check.is_colliding():
+	elif jump_check.is_colliding() && enemyReference.hasDashedBackRecently == 0:
 		nextState = dash_back
 	elif enemyReference.playerInAttackRange:
 		nextState = attack_one_windup

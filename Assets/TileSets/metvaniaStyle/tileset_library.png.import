@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxpsd5og5nghi"
-path="res://.godot/imported/whiteRect.png-f5ce187a5b796cc016dd5daeaa88ef5e.ctex"
+uid="uid://cqeoh2fhsgakn"
+path="res://.godot/imported/tileset_library.png-9a89540cb48b17a38a4f35affd7cb2fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/whiteRect.png"
-dest_files=["res://.godot/imported/whiteRect.png-f5ce187a5b796cc016dd5daeaa88ef5e.ctex"]
+source_file="res://Assets/TileSets/metvaniaStyle/tileset_library.png"
+dest_files=["res://.godot/imported/tileset_library.png-9a89540cb48b17a38a4f35affd7cb2fb.ctex"]
 
 [params]
 

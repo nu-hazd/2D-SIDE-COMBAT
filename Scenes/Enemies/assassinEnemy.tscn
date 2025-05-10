@@ -1,4 +1,4 @@
-[gd_scene load_steps=98 format=3 uid="uid://bh24ir6fl5hiw"]
+[gd_scene load_steps=104 format=3 uid="uid://ckrltraoajvdk"]
 
 [ext_resource type="PackedScene" uid="uid://bx15gjn7p3a77" path="res://Scenes/Enemies/abstractEnemy.tscn" id="1_t2ls7"]
 [ext_resource type="Texture2D" uid="uid://h88ysa3u67j1" path="res://Assets/Enemies/assassinEnemy/ATTACK 3.png" id="2_0sjkn"]
@@ -24,9 +24,9 @@
 [ext_resource type="Script" uid="uid://ct1nk3id54rfd" path="res://Scripts/States/Enemies/assassinEnemy/assassinEnemyAttackHeavyCooldownState.gd" id="18_d7oce"]
 [ext_resource type="Script" uid="uid://dco4i4op8winm" path="res://Scripts/States/Enemies/assassinEnemy/assassinEnemyDeathState.gd" id="19_ob8fb"]
 [ext_resource type="Script" uid="uid://p76k67ojvwce" path="res://Scripts/States/Enemies/assassinEnemy/assassinEnemyDashBackState.gd" id="22_i6ih1"]
-[ext_resource type="Script" uid="uid://cgcivq60q7aek" path="res://Scripts/States/Enemies/EnemyStunState.gd" id="22_s0cjk"]
+[ext_resource type="Script" path="res://Scripts/States/Enemies/EnemyStunState.gd" id="22_s0cjk"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4npc"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bvi63"]
 height = 38.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvi63"]
@@ -38,6 +38,85 @@ radius = 28.1603
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ob8fb"]
 radius = 77.0
 height = 312.0
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_yikii"]
+parameter_name = "tint"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_3jur6"]
+parameter_name = "enabled"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_nxfl1"]
+default_input_values = [0, 0.0, 1, 1.0, 2, 1e-05, 3, Vector3(0, 0, 0), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_e88cj"]
+input_name = "color"
+
+[sub_resource type="VisualShader" id="VisualShader_hhguh"]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+uniform bool enabled = false;
+uniform vec4 tint : source_color = vec4(1.000000, 1.000000, 1.000000, 1.000000);
+
+
+
+void fragment() {
+// BooleanParameter:3
+	bool n_out3p0 = enabled;
+
+
+// ColorParameter:2
+	vec4 n_out2p0 = tint;
+
+
+// Input:5
+	vec4 n_out5p0 = COLOR;
+
+
+	vec3 n_out4p0;
+// If:4
+	float n_in4p1 = 1.00000;
+	float n_in4p2 = 0.00001;
+	if(abs((n_out3p0 ? 1.0 : 0.0) - n_in4p1) < n_in4p2)
+	{
+		n_out4p0 = vec3(n_out2p0.xyz);
+	}
+	else if((n_out3p0 ? 1.0 : 0.0) < n_in4p1)
+	{
+		n_out4p0 = vec3(n_out5p0.xyz);
+	}
+	else
+	{
+		n_out4p0 = vec3(n_out5p0.xyz);
+	}
+
+
+// Output:0
+	COLOR.rgb = n_out4p0;
+
+
+}
+"
+graph_offset = Vector2(-116.218, -122.612)
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(600, 120)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorParameter_yikii")
+nodes/fragment/2/position = Vector2(-80, 160)
+nodes/fragment/3/node = SubResource("VisualShaderNodeBooleanParameter_3jur6")
+nodes/fragment/3/position = Vector2(-80, -100)
+nodes/fragment/4/node = SubResource("VisualShaderNodeIf_nxfl1")
+nodes/fragment/4/position = Vector2(300, -60)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_e88cj")
+nodes/fragment/5/position = Vector2(240, 320)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 2, 0, 4, 3, 4, 0, 0, 0, 5, 0, 4, 4, 5, 0, 4, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bvi63"]
+shader = SubResource("VisualShader_hhguh")
+shader_parameter/enabled = false
+shader_parameter/tint = Color(1, 1, 1, 1)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8f5s6"]
 animation = &"air_up"
@@ -239,7 +318,7 @@ advance_condition = &"air"
 advance_mode = 2
 advance_condition = &"dead"
 
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5o28a"]
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bvi63"]
 states/air/node = SubResource("AnimationNodeBlendSpace1D_dxssp")
 states/air/position = Vector2(489, 13)
 states/attackHeavy/node = SubResource("AnimationNodeBlendSpace1D_0sjkn")
@@ -980,7 +1059,7 @@ baseStats = ExtResource("3_d7oce")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="0"]
 visible = false
-shape = SubResource("CapsuleShape2D_g4npc")
+shape = SubResource("CapsuleShape2D_bvi63")
 
 [node name="attackOne" parent="." index="1" node_paths=PackedStringArray("userReference") instance=ExtResource("4_bvi63")]
 visible = false
@@ -1046,12 +1125,13 @@ target_position = Vector2(-94, 112)
 collision_mask = 16
 
 [node name="Sprite2D" parent="." index="8"]
+material = SubResource("ShaderMaterial_bvi63")
 texture = ExtResource("2_oqfpi")
 hframes = 7
 frame = 3
 
 [node name="AnimationTree" parent="." index="9"]
-tree_root = SubResource("AnimationNodeStateMachine_5o28a")
+tree_root = SubResource("AnimationNodeStateMachine_bvi63")
 parameters/conditions/air = false
 parameters/conditions/attackHeavy = false
 parameters/conditions/attackLight = false
@@ -1114,13 +1194,14 @@ script = ExtResource("22_i6ih1")
 [node name="Stun" type="Node" parent="StateMachineEnemy" index="13"]
 script = ExtResource("22_s0cjk")
 
-[node name="QueueFreeTimer" parent="." index="14"]
-wait_time = 3.0
-
-[node name="heavyIndicator" parent="." index="16"]
-position = Vector2(24, 2)
+[node name="EnemyHud" parent="." index="13"]
+offset_left = -14.0
+offset_top = -27.0
+offset_right = -14.0
+offset_bottom = -27.0
 
 [connection signal="body_entered" from="attackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="attackRange" to="." method="_on_attack_range_body_exited"]
 [connection signal="body_entered" from="playerDetectionRange" to="." method="_on_player_detection_range_body_entered"]
 [connection signal="body_exited" from="playerDetectionRange" to="." method="_on_player_detection_range_body_exited"]
+[connection signal="timeout" from="QueueFreeTimer" to="." method="_on_queue_free_timer_timeout"]

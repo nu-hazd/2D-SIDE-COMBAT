@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://nfokbjpovpo7" path="res://Scripts/Combatants/player.gd" id="1_x3wgy"]
 [ext_resource type="Resource" uid="uid://ngyiat1g7qa0" path="res://Resources/BaseStats/playerBaseStats.tres" id="2_gymyn"]
 [ext_resource type="Texture2D" uid="uid://bwm3gg46ttd87" path="res://Assets/Player/WALK.png" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://b0vqgqhmb8flk" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="4_x3wgy"]
+[ext_resource type="Script" path="res://Scripts/States/Player/StateMachinePlayer.gd" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://c73cfvqh6u312" path="res://Assets/Player/JUMP-START.png" id="5_8erm5"]
 [ext_resource type="Script" uid="uid://ntaan3127mym" path="res://Scripts/States/Player/GroundState.gd" id="6_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dp31l8ii423pu" path="res://Assets/Player/JUMP-FALL.png" id="6_f1ek2"]
@@ -23,9 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://msqnl0ixym7n" path="res://Scenes/Attacks/abstractAttack.tscn" id="15_h4iuc"]
 [ext_resource type="Script" uid="uid://cgl5pjdg8qvka" path="res://Scripts/States/Player/BlockState.gd" id="15_igrcy"]
 [ext_resource type="Script" uid="uid://dsencbbgrfemh" path="res://Scripts/States/Player/DashState.gd" id="17_olqyp"]
-[ext_resource type="Script" uid="uid://dmhsmnlxupji4" path="res://Scripts/States/Player/StunState.gd" id="19_0gysh"]
-[ext_resource type="Script" uid="uid://ddcd31va5ayww" path="res://Scripts/States/Player/WallClingState.gd" id="20_bi64h"]
-[ext_resource type="Script" uid="uid://bsdj8xcm8uyk" path="res://Scripts/States/Player/DeathState.gd" id="20_vfarp"]
+[ext_resource type="Script" path="res://Scripts/States/Player/StunState.gd" id="19_0gysh"]
+[ext_resource type="Script" path="res://Scripts/States/Player/WallClingState.gd" id="20_bi64h"]
+[ext_resource type="Script" path="res://Scripts/States/Player/DeathState.gd" id="20_vfarp"]
 [ext_resource type="Shader" uid="uid://1uhdelrbs6ug" path="res://Scripts/Shaders/damageShader.res" id="24_p1odr"]
 
 [sub_resource type="Image" id="Image_l6n3p"]
@@ -1377,7 +1377,6 @@ libraries = {
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initialState")]
 script = ExtResource("4_x3wgy")
 initialState = NodePath("ground")
-metadata/_custom_type_script = "uid://b0vqgqhmb8flk"
 
 [node name="ground" type="Node" parent="StateMachine"]
 script = ExtResource("6_3smsa")
@@ -1415,6 +1414,7 @@ offset_right = 38.0
 offset_bottom = -25.0
 
 [node name="tagTimer" type="Label" parent="."]
+visible = false
 offset_left = -24.0
 offset_top = -48.0
 offset_right = 38.0
@@ -1442,6 +1442,7 @@ position_smoothing_enabled = true
 drag_vertical_enabled = true
 drag_top_margin = 1.0
 drag_bottom_margin = 0.0
+editor_draw_limits = true
 editor_draw_drag_margin = true
 
 [node name="playerAttack" parent="." node_paths=PackedStringArray("userReference") instance=ExtResource("15_h4iuc")]
